@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1120" viewBox="0 0 1280 1120">
+<rect width="1280" height="1120" fill="#faf7f0"/>
+<g font-family="Arial, sans-serif" fill="#342721">
+<g transform="translate(126 76) scale(.16)" stroke="#3b2b24" stroke-width="8">
+<rect width="3430" height="5530" fill="#f3e8d8"/>
+<path d="M580 0H0V5530H2380 M3280 5530H3430V0H2850" fill="none" stroke-width="88"/>
+<path d="M580 0H2850M580 -26H2850M580 26H2850M1350 -26V26" fill="none"/>
+<rect x="1015" y="5" width="1400" height="150" fill="#d0c3b4"/>
+<path d="M0 220H570M2850 220H3430" stroke="#997a60" stroke-width="170" stroke-dasharray="29 9"/>
+<rect x="0" y="680" width="2120" height="1600" rx="38" fill="#fdf9f1"/>
+<rect x="0" y="330" width="202" height="2320" fill="#a88a70"/>
+<g fill="#e2d5be"><rect x="220" y="780" width="535" height="675" rx="97"/><rect x="220" y="1505" width="535" height="675" rx="97"/></g>
+<rect x="1570" y="661" width="570" height="1638" rx="20" fill="#723038"/>
+<g fill="#805338"><circle cx="360" cy="450" r="205"/><circle cx="360" cy="2520" r="205"/></g>
+<rect x="540" y="2650" width="2100" height="2234" fill="#c9957f"/><rect x="634" y="2744" width="1912" height="2046" fill="none" stroke="#8a493b" stroke-width="24"/>
+<g fill="#85323b"><rect x="44" y="3027" width="912" height="1852" rx="120"/><path d="M355 3185V4705M355 3945H960M30 3185H930M30 4705H930" stroke="#e0aa99" fill="none"/></g>
+<circle cx="1670" cy="3760" r="360" fill="#f7eedc"/>
+<rect x="3035" y="2880" width="395" height="1940" fill="#865c42"/>
+<path d="M3350 3170V4530" stroke-width="44"/>
+<rect x="40" y="4900" width="1116" height="574" fill="#946848"/>
+<circle cx="892" cy="5123" r="180" fill="#f3d9a1"/>
+<path d="M225 5075h218v276H225z" fill="#fff3d8"/>
+<rect x="1160" y="4938" width="1160" height="592" fill="#865c42"/>
+<path d="M1740 4938V5530M1160 4938V4358M2320 4938V4358M3280 5530V6430" fill="none"/>
+<path d="M1160 4358A580 580 0 0 1 1740 4938A580 580 0 0 1 2320 4358M2380 5530A900 900 0 0 0 3280 6430" stroke-dasharray="30 17" fill="none"/>
+<path d="M0 -240H3430M0 -300V-180M3430 -300V-180M-270 0V5530M-330 0H-210M-330 5530H-210M2120 1480H3430M2030 3760H3035M1450 155V680M820 2280V3027" fill="none"/>
+<g font-size="116" stroke="none" text-anchor="middle">
+<text x="1715" y="-330">3 430</text><text transform="translate(-347 2765) rotate(-90)">5 530</text>
+<text x="2775" y="1415">1 310</text><text x="2530" y="3690">1 005</text><text x="1250" y="470">525</text><text x="990" y="2570">743</text>
+<text x="1170" y="1475">Кровать</text><text x="1170" y="1620" font-size="90">2 120 × 1 600</text>
+<g fill="white"><text transform="translate(660 3945) rotate(-90)">Диван</text><text transform="translate(3230 3850) rotate(-90)">ТВ</text><text x="1740" y="5260">Шкаф</text></g>
+<text x="1670" y="3800">Ø 720</text><text x="2050" y="5930">Вход</text></g></g>
+<g transform="translate(754 110)">
+<text font-size="18" letter-spacing="3" fill="#85323b">П-44  /  ЭСКИЗ 02</text>
+<text y="85" font-family="Georgia, serif" font-size="50">Орех и вишня</text>
+<text y="133" font-size="25">Гостиная-спальня  ·  18,97 м²</text>
+<path d="M0 177H462M0 488H462M0 725H462" stroke="#bfae9b"/>
+<g font-size="21">
+<text y="228" font-weight="bold">Расстановка, мм</text>
+<text y="278">Диван</text><text y="278" x="260">1 852 × 912</text>
+<text y="326">Тумба под ТВ</text><text y="326" x="260">1 940 × 395</text>
+<text y="374">Шкаф</text><text y="374" x="260">1 160 × 592</text>
+<text y="422">Консоль у дивана</text><text y="422" x="260">1 116 × 574</text>
+<text y="542" font-weight="bold">Место у окна</text>
+<text y="589">От каркаса кровати до стены 680 мм.</text>
+<text y="623">Радиатор сужает проход до 525 мм.</text>
+<text y="657">В этом месте важно проверить</text>
+<text y="691">глубину радиатора и подоконника.</text>
+<text y="778" font-weight="bold">До обмеров</text>
+<text y="824">Размеры комнаты взяты из переписки.</text>
+<text y="858">Окно, дверь, её открывание наружу,</text>
+<text y="892">радиатор и потолок 2,64 м условны.</text>
+</g></g></g></svg>
