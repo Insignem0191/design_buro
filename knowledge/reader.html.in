@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Библиотека бюро</title>
+<style>
+:root {
+  --paper:#fffdf8; --linen:#f4f1e9; --ink:#242820; --soft:#62665d;
+  --rule:#dbd9ce; --wine:#883d30; --rose:#efe4d9; --green:#384f42;
+  --serif:Georgia,"Times New Roman",serif;
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--paper); color:var(--ink);
+}
+* { box-sizing:border-box }
+body,h1,p,ul,ol { margin:0 }
+button,input,select { font:inherit; color:inherit }
+button,select { cursor:pointer }
+button { background:none; border:none; padding:0 }
+button:hover,a:hover { color:var(--wine) }
+:focus-visible { outline:2px solid var(--wine); outline-offset:3px }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.18em }
+a:hover { text-decoration-thickness:2px }
+svg { flex-shrink:0; stroke:currentColor; fill:none; stroke-width:1.55 }
+[hidden] { display:none !important }
+.frame { max-width:1660px; margin:auto }
+header { display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding:0 clamp(20px,3vw,54px); border-bottom:1px solid var(--rule); height:82px }
+.brand,.action,.actions,.meta,.line,.search,.countries { display:flex; align-items:center }
+.brand { gap:14px; font:normal 26px/1.1 var(--serif); letter-spacing:-.7px }
+.brand svg { color:var(--wine) }
+.date,.kicker,.tag,.section-title { font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase }
+.date { color:var(--soft) }
+.layout { display:grid; grid-template-columns:clamp(335px,30vw,425px) minmax(0,1fr);
+  height:calc(100vh - 82px); height:calc(100dvh - 82px) }
+aside { background:var(--linen); display:flex; flex-direction:column; min-height:0;
+  border-right:1px solid var(--rule) }
+.filters { padding:26px 24px 12px }
+.search { background:var(--paper); border:1px solid #c8c7bb; border-radius:5px; gap:10px; padding:0 12px }
+.search:focus-within { outline:2px solid var(--wine); outline-offset:1px }
+.search svg { color:var(--soft) }
+input { font-size:16px; width:100%; min-width:0; padding:11px 0; border:0; background:none }
+input:focus { outline:none }
+input::placeholder { opacity:1; color:#717368 }
+select { display:block; font-size:15px; background:var(--paper); border:1px solid #c8c7bb;
+  border-radius:5px; width:100%; height:42px; margin:11px 0; padding:0 9px }
+.countries { gap:4px; background:#e9e6dd; padding:4px; border-radius:5px }
+.countries button { flex:1; font-size:14px; line-height:34px; border-radius:3px }
+.countries [aria-pressed=true] { background:var(--green); color:white; font-weight:500 }
+.line { justify-content:space-between; gap:10px; margin-top:20px; font-size:13px; color:var(--soft) }
+.reset { color:var(--wine); padding:4px 0 }
+#results { flex:1; overflow:auto; min-height:0; border-top:1px solid var(--rule);
+  scrollbar-color:#bbb9ac transparent; scrollbar-width:thin }
+.entry { width:100%; text-align:left; display:block; padding:14px 24px 16px;
+  border-bottom:1px solid var(--rule); font-size:15px; line-height:1.4; overflow-wrap:anywhere }
+.entry:hover { background:#ebe9df }
+.entry[aria-current] { background:var(--rose); box-shadow:inset 4px 0 var(--wine); color:#632f25 }
+.entry:focus-visible { outline-offset:-3px }
+.tag { display:block; margin-bottom:5px; color:var(--soft); font-size:10px }
+.entry[aria-current] .tag { color:var(--wine) }
+.excerpt { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  margin-top:5px; font-size:13px; line-height:1.45; color:var(--soft) }
+.mobile { display:none }
+main { min-width:0; overflow:auto; scrollbar-color:#bbb9ac transparent }
+.page { max-width:970px; padding:clamp(26px,3vw,58px) clamp(34px,5.25vw,96px) 90px; margin:auto }
+.meta { justify-content:space-between; gap:12px; flex-wrap:wrap }
+.kicker { color:var(--wine); letter-spacing:.14em }
+.actions { gap:16px; flex-wrap:wrap }
+.action { gap:6px; font-size:13px; padding:7px 0; color:var(--soft) }
+h1 { font:normal clamp(35px,3.8vw,60px)/1.07 var(--serif); letter-spacing:-.037em;
+  margin:26px 0; overflow-wrap:anywhere; text-wrap:balance }
+h1:focus { outline:none }
+.note { font-size:14px; line-height:1.55; color:#4f554b; white-space:pre-line;
+  padding:14px 18px; border-left:2px solid #aeb39d; background:#f2f3eb; overflow-wrap:anywhere }
+.warning { margin-top:14px; color:var(--wine); font-size:14px }
+#body { margin-top:32px; font-size:17px; line-height:1.7; overflow-wrap:anywhere }
+#body p,#body ol,#body ul,.scroll { margin:1.13em 0 }
+#body h3 { margin:1.55em 0 .55em; font:normal 29px/1.2 var(--serif); letter-spacing:-.02em;
+  padding-top:20px; border-top:1px solid var(--rule); text-wrap:balance }
+#body li { margin:.6em 0; padding-left:.3em }
+#body li p { margin:.5em 0 }
+#body li::marker { color:var(--wine); font-weight:600 }
+#body ul,#body ol { padding-left:1.4em }
+#body strong { font-weight:620 }
+#body details { font-size:14px; color:var(--soft) }
+#body summary { cursor:pointer; color:var(--wine) }
+#body details + h3 { margin-top:1em }
+#body code { padding:.1em .3em; background:var(--linen); font: .9em ui-monospace,monospace }
+.scroll { overflow-x:auto; border:1px solid var(--rule); border-radius:3px }
+table { width:100%; min-width:485px; border-collapse:collapse; text-align:left;
+  font-size:14px; line-height:1.5; overflow-wrap:break-word }
+th,td { vertical-align:top; min-width:105px; padding:12px 14px; border-bottom:1px solid var(--rule) }
+th { background:var(--green); color:white; font-weight:550; text-align:left }
+tr:nth-child(even) td { background:var(--linen) }
+tr:last-child td { border-bottom:none }
+th a { color:white }
+footer { border-top:1px solid var(--rule); padding-top:18px; margin-top:42px;
+  color:var(--soft); font-size:13px; overflow-wrap:anywhere }
+footer p { margin-top:.5em }
+#empty { padding:clamp(32px,8vw,110px); max-width:740px }
+#empty p { margin-bottom:24px; color:var(--soft) }
+.primary { padding:11px 18px; background:var(--green); color:white; border-radius:4px }
+.primary:hover { color:white; background:var(--wine) }
+@media(max-width:820px) {
+  header { height:auto; min-height:64px; flex-wrap:wrap; padding:14px 18px; gap:8px }
+  .brand { font-size:23px; gap:9px }
+  .brand svg { width:30px; height:30px }
+  .date { font-size:10px }
+  .layout { display:block; height:auto }
+  aside { border:0; border-bottom:1px solid var(--rule) }
+  .filters { padding:16px 18px 10px }
+  .line { margin-top:10px }
+  .mobile { display:inline-flex; align-items:center; gap:6px; font-size:14px; min-height:34px; color:var(--green) }
+  #count { display:none }
+  #results { flex:auto; max-height:42vh; max-height:42dvh }
+  aside:not(.expanded) #results { display:none }
+  .entry { padding:12px 18px }
+  main { overflow:visible }
+  .page { padding:20px clamp(18px,5vw,36px) 55px }
+  h1 { font-size:clamp(32px,6.4vw,47px); margin:16px 0 22px }
+  .meta { gap:4px 16px }
+  .kicker { font-size:10px }
+  #body { font-size:16px }
+  #body h3 { font-size:25px }
+  #empty { padding:15px 20px 50px }
+}
+@media print {
+  @page { margin:16mm }
+  :root { background:white; color:black }
+  header,aside,.actions { display:none }
+  .frame,.layout,main,.page,.scroll { display:block; height:auto; overflow:visible; max-width:none; padding:0 }
+  .meta { display:block }
+  .note,.warning,footer { font-size:9pt }
+  h1 { font-size:24pt }
+  #body { font-size:10.5pt; line-height:1.42 }
+  #body h3 { font-size:15pt }
+  h1,h3,tr { break-inside:avoid }
+  h1,h3 { break-after:avoid }
+  table { min-width:0; table-layout:fixed; font-size:8pt; overflow-wrap:anywhere }
+  th,td { min-width:0; padding:4pt; border:1px solid #bbb; color:black; background:none }
+  a,th a { color:black }
+}
+</style>
+</head>
+<body>
+<div class="frame">
+  <header>
+    <button class="brand" id="home" title="Открыть стартовую карточку">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M3 36V4h34v32H25M16 36H3m14-32v12m0 9v11M3 25h14M25 4v12h12"/>
+        <path stroke-width="1" d="M17 25a9 9 0 0 1 9-9v9h-9m8 11a9 9 0 0 0-9-9"/>
+      </svg>
+      Библиотека бюро
+    </button>
+    <span class="date">Сверка · 13.12.2026</span>
+  </header>
+  <div class="layout">
+    <aside aria-label="Поиск и выбор карточки">
+      <div class="filters">
+        <label class="search">
+          <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12.4 12.4 6 6"/></svg>
+          <input type="search" id="query" placeholder="Например, П-44 или свет" aria-label="Поиск по библиотеке" autocomplete="off">
+        </label>
+        <select id="section" aria-label="Раздел">
+          <option value="">Все разделы</option>
+        </select>
+        <div class="countries" role="group" aria-label="Страна. Общие карточки видны всегда">
+          <button data-region="ALL" aria-pressed="true">Все</button>
+          <button data-region="BY" aria-pressed="false">Беларусь</button>
+          <button data-region="RU" aria-pressed="false">Россия</button>
+        </div>
+        <div class="line" aria-live="polite">
+          <span id="count"></span>
+          <button class="mobile" id="toggle" aria-controls="results" aria-expanded="false"></button>
+          <button id="reset" class="reset">Сбросить</button>
+        </div>
+      </div>
+      <nav id="results" aria-label="Карточки"></nav>
+    </aside>
+    <main>
+      <article class="page" hidden>
+        <div class="meta">
+          <span id="category" class="kicker"></span>
+          <div class="actions">
+            <button id="copy" class="action">
+              <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 8 11 4a4 4 0 0 1 6 6l-3 3M13 12l-4 4a4 4 0 0 1-6-6l3-3M7 13l6-6"/></svg>
+              <span id="copyLabel" aria-live="polite">Ссылка</span>
+            </button>
+            <button class="action" id="print">
+              <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6V2h10v4M5 15H2V6h16v9h-3M5 11h10v7H5zM14 8.5h2"/></svg>
+              Печать
+            </button>
+          </div>
+        </div>
+        <h1 id="title" tabindex="-1"></h1>
+        <p id="intro" class="note"></p>
+        <p id="caution" class="warning" hidden>Перед применением обязательно проверьте действующую редакцию нормы, территорию и вид работ.</p>
+        <div id="body"></div>
+        <footer>
+          <p id="origin"></p>
+          <p>Сверка 13.12.2026. Перед выпуском проекта повторно проверьте нормы для страны и объекта.</p>
+        </footer>
+      </article>
+      <div id="empty" hidden>
+        <h1>Ничего не найдено</h1>
+        <p>Попробуйте одно ключевое слово, код серии или другой раздел. Общие карточки доступны для обеих стран.</p>
+        <button class="primary" id="clear">Показать все карточки</button>
+      </div>
+      <noscript>Включите JavaScript в браузере для поиска и чтения локальных карточек.</noscript>
+    </main>
+  </div>
+</div>
+<script>
+"use strict";
+const cards = __CARDS_JSON__;
+const $ = id => document.getElementById(id);
+const names = {styles:"Стили интерьера",series:"Серии домов",ergonomics:"Эргономика",norms:"Нормы",practice:"Практика бюро"};
+const regions = {BY:"Беларусь",RU:"Россия",ALL:"Общее"};
+const aside = document.querySelector("aside");
+const main = document.querySelector("main");
+const article = document.querySelector("article");
+const mobile = matchMedia("(max-width:820px)");
+const list = $("results");
+const countries = [...document.querySelectorAll("[data-region]")];
+for (const [key,label] of Object.entries(names)) $("section").add(new Option(label,key));
+
+const stop = new Set(__STOP_JSON__);
+function words(value) {
+  return String(value || "").normalize("NFKC").toLowerCase().replace(/ё/g,"е")
+    .replace(/[‐‑‒–—−]/g,"-")
+    .replace(/mid[\s-]*century/g,"midcentury").replace(/мид[ -]*сенчури/g,"мидсенчури")
+    .replace(/сканди(?:навск[а-я]*)?/g,"scandinavian")
+    .replace(/(одн|дв|тр|четыр)(?:[а-я]*комнатн[а-я]*|ушка|ешка)/g,(_,p) => "комнат" + ({одн:1,дв:2,тр:3,четыр:4})[p])
+    .replace(/([1-4])[ -]?комнатн[а-я]*/g,"комнат$1")
+    .replace(/(^|[^а-яa-z0-9])([мпmp])[\s-]*(?=\d)/g,(_,p,c)=> p+({p:"п",m:"м"}[c]||c))
+    .replace(/(п\d{1,3}|м\d{3}|1-464)[ -]?([ткмtkmaа]|[тt][мm]|[уuy]1[мm]?|[бb][кk])(?=$|[^а-яa-z0-9])/g,
+      (_,n,s)=>n+s.replace(/[atkmuyb]/g,ch=>({a:"а",t:"т",k:"к",m:"м",u:"у",y:"у",b:"б"})[ch]))
+    .replace(/(\d)-(?=(?:19|20)\d{2}\b)/g,"$1 ").replace(/(\d)-(?=[а-яa-z0-9])/g,"$1")
+    .replace(/[^a-zа-я0-9]+/g," ").trim()
+    .replace(/(^|\s)р\s*(?=44)/g,"$1п");
+}
+const join = s => s.replace(/ /g,"");
+const index = cards.map(c => {
+  const title = c.head;
+  const content = [title,words(c.text),c.doc,c.alias,words(names[c.section])].join(" ");
+  return {c,title,key:join(title),content,joined:join(content)};
+});
+const first = index.find(x => x.c.section === "styles" && x.key.includes("midcentury"))?.c || cards[0];
+let region = "ALL", active = null, matches = [], copyTimer;
+function expanded(open) {
+  aside.classList.toggle("expanded",open);
+  $("toggle").setAttribute("aria-expanded",String(open));
+  $("toggle").textContent = (open ? "Скрыть список" : "Карточки") + " · " + matches.length + (open ? "  ↑" : "  ↓");
+}
+function setRegion(code) {
+  region = code;
+  countries.forEach(b => b.setAttribute("aria-pressed",String(code === b.dataset.region)));
+}
+function display(c) {
+  active = c;
+  article.hidden = !c;
+  $("empty").hidden = !!c;
+  main.scrollTop = 0;
+  if (!c) { document.title = "Поиск · Библиотека бюро"; return; }
+  document.title = c.title + " · Библиотека бюро";
+  $("category").textContent = names[c.section] + " / " + regions[c.country];
+  $("title").textContent = c.title.replace("Mid-century","Mid‑century");
+  $("intro").hidden = !c.intro;
+  $("intro").innerHTML = c.intro || "";
+  $("caution").hidden = c.section !== "norms";
+  $("origin").textContent = c.file + " · строка " + c.line;
+  $("copyLabel").textContent = "Ссылка";
+  $("body").innerHTML = c.html;
+  for (const table of $("body").querySelectorAll("table")) {
+    const wrap = document.createElement("div");
+    wrap.className = "scroll";
+    wrap.tabIndex = 0;
+    wrap.setAttribute("role","region");
+    wrap.setAttribute("aria-label","Таблица с горизонтальной прокруткой");
+    table.replaceWith(wrap);
+    wrap.append(table);
+  }
+  for (const a of $("body").querySelectorAll("a[href]")) {
+    if (/^https?:/i.test(a.href)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+  }
+}
+function choose(c,button) {
+  list.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  button.setAttribute("aria-current","page");
+  display(c);
+  expanded(false);
+  if (location.hash !== "#" + c.id) location.hash = c.id;
+  $("title").focus({preventScroll:true});
+  if (mobile.matches) main.scrollIntoView({block:"start"});
+}
+function search(preferred,open = false) {
+  const q = words($("query").value), compact = join(q);
+  const terms = [...new Set(q.split(" ").filter(t => t && !stop.has(t)))];
+  const section = $("section").value;
+  const ranked = [];
+  for (const x of index) {
+    const c = x.c;
+    if (section && section !== c.section) continue;
+    if (region !== "ALL" && c.country !== "ALL" && c.country !== region) continue;
+    if (c.section === "series" && terms.some(t=>/^[пм]\d+[а-яa-z0-9]*$/.test(t) && !x.title.split(" ").includes(t))) continue;
+    const stem = t => t.length < 5 ? t : t.replace(/(ами|ого|ому|ыми|ью|ом|ой|ая|ия|ам|ов|ы|а|у|е|и|я)$/,"");
+    if (q && !x.joined.includes(compact) && !terms.every(t => x.content.includes(t) || x.content.includes(stem(t)))) continue;
+    let score = c === first ? 1 : 0;
+    if (q) {
+      if (x.key.includes(compact)) score += 100;
+      if (x.title.startsWith(q+" ") || x.title === q) score += 120;
+      if (c.doc.startsWith(q+" ")) score += 30;
+      if (c.alias.includes(q)) score += 160;
+      if (x.title.includes(q)) score += 50;
+      if (x.joined.includes(compact)) score += 15;
+      for (const t of terms) if (x.key.includes(stem(t))) score += 10;
+    }
+    ranked.push({c,score});
+  }
+  matches = ranked.sort((a,b) => b.score - a.score).map(r => r.c);
+  const selected = matches.find(c => c.id === preferred) || matches[0];
+  const nodes = document.createDocumentFragment();
+  let current;
+  for (const c of matches) {
+    const button = document.createElement("button");
+    button.className = "entry";
+    const label = document.createElement("span");
+    label.className = "tag";
+    label.textContent = names[c.section] + " · " + regions[c.country];
+    button.append(label,document.createTextNode(c.title));
+    if (terms.length && !words(c.title).includes(q)) {
+      const source = String(c.text || "").replace(/\s+/g," ");
+      const lower = source.toLowerCase().replace(/ё/g,"е");
+      const start = terms.map(term => lower.indexOf(term)).find(pos => pos >= 0);
+      if (start !== undefined) {
+        const excerpt = document.createElement("span");
+        excerpt.className = "excerpt";
+        const from = Math.max(0,start - 26);
+        excerpt.textContent = (from ? "…" : "") + source.slice(from,start + 105).trim() +
+          (source.length > start + 105 ? "…" : "");
+        button.append(excerpt);
+      }
+    }
+    if (c === selected) { button.setAttribute("aria-current","page"); current = button; }
+    button.onclick = () => choose(c,button);
+    nodes.append(button);
+  }
+  list.replaceChildren(nodes);
+  list.scrollTop = 0;
+  $("count").textContent = "Найдено " + matches.length + " из " + cards.length;
+  $("toggle").disabled = !matches.length;
+  expanded(open && !!matches.length);
+  display(selected);
+  if (current && !mobile.matches) current.scrollIntoView({block:"nearest"});
+}
+function reset(id) {
+  $("section").value = "";
+  $("query").value = "";
+  setRegion("ALL");
+  search(id);
+}
+function clearHash() {
+  if (!location.hash) return;
+  try { history.replaceState(null,"",location.href.split("#")[0]); }
+  catch { /* Local file restrictions must not disable search. */ }
+}
+function filter() { clearHash(); search(null,true); }
+function clear() { clearHash(); reset(); window.scrollTo(0,0); }
+$("query").oninput = filter;
+$("query").onkeydown = event => {
+  if (event.key === "Enter") list.querySelector(".entry")?.click();
+  if (event.key === "ArrowDown" && matches.length) {
+    event.preventDefault(); expanded(true); list.querySelector(".entry").focus();
+  }
+};
+$("section").onchange = filter;
+list.onkeydown = event => {
+  if (!event.target.classList.contains("entry")) return;
+  const next = event.key === "ArrowDown" ? event.target.nextElementSibling :
+    event.key === "ArrowUp" ? event.target.previousElementSibling : null;
+  if (next) { event.preventDefault(); next.focus(); }
+  if (event.key === "Escape") { expanded(false); $("query").focus(); }
+};
+countries.forEach(b => b.onclick = () => { setRegion(b.dataset.region); filter(); });
+$("toggle").onclick = () => {
+  expanded(!aside.classList.contains("expanded"));
+  list.querySelector("[aria-current]")?.scrollIntoView({block:"nearest"});
+};
+$("reset").onclick = $("clear").onclick = $("home").onclick = clear;
+$("print").onclick = () => window.print();
+$("copy").onclick = async () => {
+  if (!active) return;
+  const url = new URL(location.href);
+  url.hash = active.id;
+  try {
+    await navigator.clipboard.writeText(url.href);
+    $("copyLabel").textContent = "Скопировано";
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { $("copyLabel").textContent = "Ссылка"; },2100);
+  } catch { window.prompt("Скопируйте ссылку на карточку",url.href); }
+};
+function route() {
+  let id = location.hash.slice(1);
+  try { id = decodeURIComponent(id); } catch { id = ""; }
+  if (id && active?.id === id) return;
+  reset(id);
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
