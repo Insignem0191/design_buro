@@ -23,8 +23,8 @@
     }
   },
   "moves": [
-    {"name":"Напрямую", "state":"day", "id":"B","offsets":[[0,0],[-1000,-2200]],"reserve_mm":30,"alternative":true},
-    {"name":"В обход", "state":"day", "id":"B","offsets":[[0,0],[0,-2200],[-1000,-2200]],"reserve_mm":30}
+    {"name":"Напрямую", "state":"day", "id":"B","offsets":[[0,0],[-1000,-2250]],"reserve_mm":30,"alternative":true},
+    {"name":"В обход", "state":"day", "id":"B","offsets":[[0,0],[0,-2250],[-1000,-2250]],"reserve_mm":30}
   ],
   "pending":["Учебные величины. Обмер, товар и основания для допусков не подтверждены."]
 }

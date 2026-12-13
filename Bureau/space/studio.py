@@ -8,7 +8,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from geometry import check, digest, coords, parts, unary_union, affinity, overlap, EPS
+from geometry import check, digest, coords, parts, moving_parts, unary_union, affinity, overlap, EPS
 from shapely.geometry import MultiPoint, Point, Polygon
 import ifcopenshell
 import ifcopenshell.geom as geom
@@ -45,23 +45,35 @@ def footprint(obj):
 def read(path):
     model = ifcopenshell.open(str(path))
     space, = model.by_type("IfcSpace")
+    rep, = space.Representation.Representations
+    solid, = rep.Items
+    if not (solid.is_a("IfcExtrudedAreaSolid") and solid.SweptArea.is_a()=="IfcRectangleProfileDef"
+            and not getattr(space,"HasOpenings",())):
+        raise ValueError("Нужен исходный прямоугольный профиль комнаты без вырезов")
     room, = decompose(space)
     if len(room["xy"])!=4 or not Polygon(room["xy"]).equals(Polygon(room["xy"]).envelope):
         raise ValueError("Адаптер ожидает прямоугольное помещение Studio")
     rows = {}
-    for o in model.by_type("IfcProduct"):
-        if not (o.Representation and o.Name):
+    floor = Polygon(room["xy"])
+    for o in model.by_type("IfcElement"):
+        if o.is_a("IfcOpeningElement"):
             continue
+        if not (o.Representation and o.Name):
+            raise ValueError(f"Элемент без марки или тела {o.id()}")
         key = o.Name.split()[0]
-        if key not in EXPECTED and o.is_a() not in ("IfcLightFixture","IfcOutlet","IfcSwitchingDevice",
-                                                    "IfcDiscreteAccessory","IfcFurniture","IfcSpaceHeater"):
+        pieces = decompose(o)
+        if o.is_a() in ("IfcWall","IfcWindow","IfcSlab","IfcDoor") or key in ("П1","П2"):
+            for p in pieces:
+                if (min(room["z"][1],p["z"][1])-max(room["z"][0],p["z"][0])>EPS
+                        and floor.intersection(Polygon(p["xy"])).area>EPS):
+                    raise ValueError("Элемент оболочки вошёл в помещение " + key)
             continue
         if key in rows:
             raise ValueError("Повтор марки " + key)
         nominal = element.get_psets(o).get("AV_Ведомость",{}).get("Габарит, мм")
         rows[key] = dict(id=key, guid=o.GlobalId, title=o.Name, ifc_size=nominal,
                          kind="product" if key.startswith("М") else "fixed",
-                         source=path.name, parts=decompose(o))
+                         source=path.name, parts=pieces)
     if not EXPECTED.issubset(rows):
         raise ValueError("Входной файл не соответствует маркировке Studio")
     # Restore a conservative circular envelope from an inscribed mesh. Use the
@@ -97,6 +109,9 @@ def bind(day,night,folder):
     a,b = d["М5"]["centre"],n["М5"]["centre"]
     if sorted(p["radius"] for p in d["М5"]["parts"])!=sorted(p["radius"] for p in n["М5"]["parts"]):
         raise ValueError("Поменялись радиусы столика")
+    for part in d["М5"]["parts"]:
+        other, = [p for p in n["М5"]["parts"] if p["radius"]==part["radius"]]
+        part["motion_z"]=[min(part["z"][0],other["z"][0]),max(part["z"][1],other["z"][1])]
     mid = (footprint(d["М4"]).bounds[2]+footprint(d["М3"]).bounds[0])/2
     paths = [[a,b],[a,[mid,a[1]],[mid,b[1]],b]]
     moves = [dict(name=name, state="day",id="М5",reserve_mm=0,alternative=i==0,
@@ -142,7 +157,7 @@ def display(doc,report,paths):
     for i,move in enumerate(doc["moves"]):
         blocked=[]
         for a,b in zip(move["offsets"],move["offsets"][1:]):
-            for p in parts(next(o for o in day if o["id"]=="М5")):
+            for p in moving_parts(next(o for o in day if o["id"]=="М5")):
                 sweep=affinity.translate(p[0],*a).union(affinity.translate(p[0],*b)).convex_hull
                 for item in day:
                     if item["id"]=="М5":

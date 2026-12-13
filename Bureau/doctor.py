@@ -33,6 +33,11 @@ def verify():
     check(sys.version.split()[0] == spec["python"], "Версия Python отличается от сборки")
     deps = sorted(d.name + "==" + d.version for d in distributions())
     check(deps == (ROOT / "Bureau/python.lock").read_text().splitlines(), "Изменились зависимости Python")
+    spatial = sorted(d.name + "==" + d.version for d in distributions(path=[str(LOCAL / "spatial")]))
+    check(spatial == (ROOT / "Bureau/spatial.lock").read_text().splitlines(),
+          "Сверьте .buro/spatial по инструкции Bureau/space/README.md")
+    subprocess.run([sys.executable, "-IB", "Bureau/space/test_geometry.py"], check=True, timeout=60)
+    subprocess.run([sys.executable, "-IB", "Bureau/space/product_page.py", "--self-test"], check=True, timeout=30)
     print(f"Навыки Codex — {len(names)}. Проверены Python, OpenCV, Pillow, NumPy, YAML, MCP.", flush=True)
     plugins = LOCAL / "examples/openai-plugins/plugins"
     examples = sorted(plugins.glob("*/skills/*/SKILL.md"))
@@ -66,6 +71,9 @@ def verify():
                   ".buro/client/blmcp/tools_helpers/connection.py",
                   ".buro/extensions/user_default/mcp/mcp_to_blender_server.py",
                   ".buro/Blender.app/Contents/MacOS/Blender", "knowledge/index.html"]])
+    files.extend([ROOT / "Bureau/spatial.lock", ROOT / "Bureau/doctor.py"])
+    files.extend(p for p in (ROOT / "Bureau/space").iterdir()
+                 if p.is_file() and p.suffix in {".py", ".md", ".json", ".html", ".in"})
     fingerprint = sha256(node_version.encode())
     for p in sorted(files):
         fingerprint.update(p.relative_to(ROOT).as_posix().encode() + b"\0")

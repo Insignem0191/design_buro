@@ -6,8 +6,7 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.append(str(Path(__file__).resolve().parents[2] /
-                    ".buro/extensions/.local/lib/python3.13/site-packages"))
+sys.path.append(str(Path(__file__).resolve().parents[2] / ".buro/spatial"))
 from shapely.geometry import LineString, Point, Polygon, box
 
 

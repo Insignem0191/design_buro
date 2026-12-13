@@ -14,6 +14,11 @@ class MetricTests(unittest.TestCase):
         self.doc = json.loads((HERE / "example.json").read_text())
         self.state = self.doc["states"]["day"]
 
+    def test_import_ifc(self):
+        import ifcopenshell
+        import ifcopenshell.geom
+        self.assertEqual(ifcopenshell.file(schema="IFC4").schema,"IFC4")
+
     def result(self):
         return geo.check(self.doc)
 
@@ -35,6 +40,31 @@ class MetricTests(unittest.TestCase):
         self.assertEqual(self.result()["status"],"conflict")
         r["path"][1][1] = 3999
         self.assertEqual(self.result()["states"]["day"]["routes"][0]["axis_limit_mm"],2)
+
+    def test_move_end_constraints(self):
+        move = self.doc["moves"][1]
+        move["offsets"]=[[0,0],[200,0]]
+        result = self.result()["moves"][1]
+        self.assertTrue(result["sweep_fits"])
+        self.assertFalse(result["fits"])
+        self.assertEqual(result["end_routes"][0]["radial_margin_mm"],-60)
+        move["offsets"]=[[0,0],[0,-2200],[-1000,-2200]]
+        self.assertFalse(self.result()["moves"][1]["end_clearances"][0]["fits"])
+        move["offsets"]=[[0,0],[0,0]]
+        with self.assertRaises(ValueError):
+            self.result()
+
+    def test_changing_base(self):
+        top = self.state["items"][1]["parts"][0]
+        top["z"]=[18,450]
+        self.state["items"].append(dict(id="sill",kind="fixed",parts=[
+            dict(rect=[1400,2400,50,40],z=[0,12])]))
+        self.assertNotIn("sill",self.result()["moves"][1]["hits"])
+        top["motion_z"]=[0,450]
+        self.assertIn("sill",self.result()["moves"][1]["hits"])
+        top["motion_z"]=[21,450]
+        with self.assertRaises(ValueError):
+            self.result()
 
     def test_vertical_contact_and_overlap(self):
         part = self.state["items"][2]["parts"][0]

@@ -8,8 +8,8 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-# Use the reviewed Apple Silicon wheels already installed with the bureau's Bonsai.
-WHEELS = ROOT / ".buro/extensions/.local/lib/python3.13/site-packages"
+# Blender may clear its extension cache. Use an independent copy of the bundled wheels.
+WHEELS = ROOT / ".buro/spatial"
 if WHEELS.is_dir() and sys.version_info[:2] == (3, 13):
     sys.path.append(str(WHEELS))
 from shapely import affinity
@@ -94,6 +94,8 @@ def motion(room, items, moving_id, path):
     legs = []
     for p,q in zip(path,path[1:]):
         p,q=xy(p),xy(q)
+        if math.dist(p,q) <= EPS:
+            raise ValueError("Нулевой отрезок перемещения")
         gaps, hits = [], set()
         for g,lo,hi in moving:
             a = affinity.translate(g,*p)
@@ -135,6 +137,28 @@ def route(room, items, req):
 def distance(a,b):
     pairs = [(pa,pb) for pa,pb in itertools.product(a,b) if overlap(pa,pb)]
     return min((p[0].distance(q[0]) for p,q in pairs),default=None)
+
+
+def clearance(items, gap):
+    i,j = gap["between"]
+    value = distance(items[i],items[j])
+    target = number(gap["target_mm"],0)
+    reserve = number(gap["reserve_mm"],0)
+    return dict(between=[i,j],actual_mm=None if value is None else round(value,3),
+                target_mm=target,reserve_mm=reserve,
+                margin_mm=None if value is None else round(value-target-reserve,3),
+                fits=value is not None and value>=target+reserve-EPS)
+
+
+def moving_parts(obj):
+    """Optional conservative Z interval for each moving part, never smaller than its static one."""
+    groups=[]
+    for (g,lo,hi),p in zip(parts(obj),obj["parts"]):
+        bounds=volume(g,p.get("motion_z",[lo,hi]))
+        if bounds[1]>lo or bounds[2]<hi:
+            raise ValueError("Рабочий объём не включает исходную деталь")
+        groups.append(bounds)
+    return groups
 
 
 def check(doc):
@@ -210,15 +234,10 @@ def check(doc):
                 collisions.append([first,second])
         for gap in state.get("clearances",[]):
             i,j=gap["between"]
-            value=distance(items[i],items[j])
-            target=number(gap["target_mm"],0)
-            reserve=number(gap["reserve_mm"],0)
-            if value is None:
+            result = clearance(items,gap)
+            if result["actual_mm"] is None:
                 issues.append(f"{label} / {i}–{j} — разные уровни, нужна проверка сечения")
-            controls.append(dict(between=[i,j],actual_mm=None if value is None else round(value,3),
-                                 target_mm=target,reserve_mm=reserve,
-                                 margin_mm=None if value is None else round(value-target-reserve,3),
-                                 fits=value is not None and value>=target+reserve-EPS))
+            controls.append(result)
         routes=[dict(name=r["name"],**route(room,items,r)) for r in state.get("routes",[])]
         if any(min(r["z"])<z_min or max(r["z"])>z_max for r in state.get("routes",[])):
             raise ValueError("Высота маршрута вне объёма помещения")
@@ -231,10 +250,18 @@ def check(doc):
     moves=[]
     for move in doc.get("moves",[]):
         state=doc["states"][move["state"]]
-        items={o["id"]:parts(o) for o in state["items"]}
-        result=motion(room,items,move["id"],move["offsets"])
+        key=move["id"]
+        items={o["id"]:moving_parts(o) if o["id"]==key else parts(o) for o in state["items"]}
+        if any(lo<z_min-EPS or hi>z_max+EPS for _,lo,hi in items[key]):
+            raise ValueError("Рабочий объём выходит за высоту помещения")
+        result=motion(room,items,key,move["offsets"])
+        dx,dy=move["offsets"][-1]
+        items[key]=[(affinity.translate(g,dx,dy),lo,hi) for g,lo,hi in items[key]]
+        result["end_routes"]=[dict(name=r["name"],**route(room,items,r)) for r in state.get("routes",[])]
+        result["end_clearances"]=[clearance(items,c) for c in state.get("clearances",[])]
         reserve=number(move["reserve_mm"],0)
-        fits=not result["hits"] and result["gap_mm"]+EPS>=reserve
+        result["sweep_fits"]=not result["hits"] and result["gap_mm"]+EPS>=reserve
+        fits=result["sweep_fits"] and all(c["fits"] for c in result["end_routes"]+result["end_clearances"])
         if not fits and move.get("alternative",False) is not True:
             findings.append("Движение " + move["name"] + " не проходит")
         moves.append(dict(name=move["name"],fits=fits,**result))
