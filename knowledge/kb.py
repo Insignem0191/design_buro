@@ -4,7 +4,12 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 from urllib.parse import urlsplit
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+from provenance import describe
 
 ROOT = Path(__file__).resolve().parent
 SECTIONS = ("styles", "ergonomics", "series", "norms", "practice")
@@ -27,6 +32,8 @@ ALIASES = {
     "Состав типового пакета": "альбом листы состав дизайн-проекта",
     "Северный модернизм": "сканди скандинавский стиль",
     "Мидсенчури модерн": "мид сенчури мид сентури midcentury",
+    "Гостиная •": "разложенный диван диван-кровать раскладной диван ночью",
+    "Выпуск PDF": "печать распечатка отпечаток проверка листов",
 }
 WARN = {
     "norms": "До выдачи сверить редакцию, область и дату действия. Инженерные решения согласовать со специалистом.",
@@ -181,7 +188,8 @@ def main():
                 data.setdefault(url, []).append(c["id"])
         print(json.dumps(data, ensure_ascii=False, indent=2))
     elif args.json:
-        print(json.dumps([dict(c, caution=WARN[c["section"]]) for c in cards[:args.limit]],
+        print(json.dumps([dict(c, caution=WARN[c["section"]], sources=[describe(url) for url in c["urls"]])
+                          for c in cards[:args.limit]],
                          ensure_ascii=False, indent=2))
     elif not cards:
         print("Совпадений нет. Уточните слова или индекс. Для норм сохраните выбранную страну.")
@@ -189,7 +197,7 @@ def main():
         for c in cards[:args.limit]:
             print(f"{c['country']}  {c['title']}  [{c['id']}]\nknowledge/{c['file']}:{c['line']}")
             if args.full or args.id:
-                print(WARN[c["section"]], c["intro"], c["body"], "", sep="\n\n")
+                print(WARN[c["section"]], c["preface"], c["body"], "", sep="\n\n")
 
 
 if __name__ == "__main__":

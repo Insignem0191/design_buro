@@ -94,6 +94,8 @@ class TestLibrary(unittest.TestCase):
         self.assertIn("Спальня", self.first("проход между кроватью и шкафом")["title"])
         self.assertIn("рабочий проход", self.first("кухня проход", "ergonomics")["title"])
         self.assertEqual(self.first("альбом")["section"], "practice")
+        self.assertIn("Выпуск PDF", self.first("печать", "practice")["title"])
+        self.assertIn("Гостиная", self.first("разложенный диван", "ergonomics")["title"])
 
     def test_reader(self):
         html = build.reader(self.cards)
@@ -115,6 +117,14 @@ class TestLibrary(unittest.TestCase):
         rows = csv.DictReader(io.StringIO(build.sources(self.cards)), delimiter="\t")
         self.assertEqual({(r["ID"], r["URL"]) for r in rows},
                          {(c["id"], u) for c in self.cards for u in c["urls"]})
+
+    def test_source_roles(self):
+        for c in self.cards:
+            for u in c["urls"]:
+                info = kb.describe(u)
+                self.assertTrue(info["role"] and info["limit"] and info["host"])
+        self.assertIn("Копия", kb.describe("https://ru.scribd.com/")["role"])
+        self.assertIn("Музей", kb.describe("https://www.moma.org/")["role"])
 
 
 if __name__ == "__main__":

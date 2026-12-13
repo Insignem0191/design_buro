@@ -98,6 +98,10 @@ th a { color:white }
 footer { border-top:1px solid var(--rule); padding-top:18px; margin-top:42px;
   color:var(--soft); font-size:13px; overflow-wrap:anywhere }
 footer p { margin-top:.5em }
+#evidence { margin:2em 0; font-size:14px; color:var(--soft) }
+#evidence summary { color:var(--wine); cursor:pointer }
+#roles dt { font-weight:600; color:var(--ink); margin:.8em 0 .25em }
+#roles dd { margin:0 }
 #empty { padding:clamp(32px,8vw,110px); max-width:740px }
 #empty p { margin-bottom:24px; color:var(--soft) }
 .primary { padding:11px 18px; background:var(--green); color:white; border-radius:4px }
@@ -197,6 +201,7 @@ footer p { margin-top:.5em }
         <p id="intro" class="note"></p>
         <p id="caution" class="warning" hidden>Перед применением обязательно проверьте действующую редакцию нормы, территорию и вид работ.</p>
         <div id="body"></div>
+        <details id="evidence"><summary>Что можно подтвердить по этим источникам</summary><dl id="roles"></dl></details>
         <footer>
           <p id="origin"></p>
           <p>Сверка 13.12.2026. Перед выпуском проекта повторно проверьте нормы для страны и объекта.</p>
@@ -272,6 +277,15 @@ function display(c) {
   $("origin").textContent = c.file + " · строка " + c.line;
   $("copyLabel").textContent = "Ссылка";
   $("body").innerHTML = c.html;
+  $("evidence").hidden = !c.roles.length;
+  $("evidence").open = false;
+  $("roles").replaceChildren();
+  for (const [label,note] of c.roles) {
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = label;
+    dd.textContent = note;
+    $("roles").append(dt,dd);
+  }
   for (const table of $("body").querySelectorAll("table")) {
     const wrap = document.createElement("div");
     wrap.className = "scroll";

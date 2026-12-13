@@ -9,6 +9,7 @@ import sys
 
 sys.dont_write_bytecode = True
 from kb import LINK, ROOT, STOP, build_cards, normalize
+from provenance import describe
 
 INLINE = re.compile(LINK.pattern + r"|\*\*([^*\n]+)\*\*|\x60([^\x60\n]+)\x60")
 LIST = re.compile(r"^(-|\d+\.) (.*)")
@@ -93,6 +94,7 @@ def reader(cards):
         row = {k: c[k] for k in ("id", "section", "country", "file", "line", "title", "text", "urls")}
         row.update(intro=inline(c["preface"], c["file"], targets), html=render(c, targets),
                    head=normalize(c["title"]), doc=normalize(c["document"]), alias=normalize(c["aliases"]))
+        row["roles"] = list(dict.fromkeys((describe(u)["role"], describe(u)["limit"]) for u in c["urls"]))
         payload.append(row)
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     page = (ROOT / "reader.html.in").read_text(encoding="utf-8")
@@ -103,13 +105,15 @@ def reader(cards):
 def sources(cards):
     stream = io.StringIO(newline="")
     writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
-    writer.writerow(["URL", "Подпись", "Страна", "Раздел", "Карточка", "Файл", "Строка", "ID"])
+    writer.writerow(["URL", "Подпись", "Страна", "Раздел", "Карточка", "Файл", "Строка", "ID",
+                     "Домен", "Роль источника", "Предел применения"])
     for c in cards:
         refs = LINK.findall(c["preface"] + "\n" + c["body"])
         for label, url in dict.fromkeys(refs):
             if url.startswith("https://"):
+                info = describe(url)
                 writer.writerow([url, label, c["country"], c["section"], c["title"],
-                                 c["file"], c["line"], c["id"]])
+                                 c["file"], c["line"], c["id"], info["host"], info["role"], info["limit"]])
     return stream.getvalue()
 
 
