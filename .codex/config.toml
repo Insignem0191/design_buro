@@ -1,0 +1,8 @@
+# Project-only Blender Lab MCP. Each account talks to its own Blender session.
+[mcp_servers.buro_blender]
+command = "/Users/Shared/Design-buro/.buro/env/bin/python"
+args = ["-IB", "/Users/Shared/Design-buro/Bureau/mcp.py"]
+cwd = "/Users/Shared/Design-buro"
+startup_timeout_sec = 45
+tool_timeout_sec = 300
+default_tools_approval_mode = "writes"

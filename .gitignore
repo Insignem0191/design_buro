@@ -1,0 +1,6 @@
+# Shared local Blender installation, Python, collected examples and packages
+/.buro/
+# Local Blender and Python runtimes
+__pycache__/
+*.pyc
+.DS_Store
