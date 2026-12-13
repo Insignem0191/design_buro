@@ -1,0 +1,7 @@
+interface:
+  display_name: "Интерактивная квартира"
+  short_description: "Локальный 3D-просмотр, расстановка мебели и проверка источников"
+  brand_color: "#B9834F"
+  default_prompt: "Используй $interior-design-master для локального просмотра квартиры. Раздели обмер и допущения, проверь проходы, мебель и работу в браузере."
+policy:
+  allow_implicit_invocation: true

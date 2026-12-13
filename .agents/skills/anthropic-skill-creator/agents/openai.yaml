@@ -1,0 +1,4 @@
+interface:
+  display_name: "Проверка навыков по методике Anthropic"
+  short_description: "Создание и сравнение версий навыков Codex"
+  default_prompt: "Используй $anthropic-skill-creator для проверки навыка на контрольных примерах и выявления регрессий."
