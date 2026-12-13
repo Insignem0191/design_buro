@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design-buro · Размер по фотографии</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ec;color:#202e2c;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1180px;margin:auto;padding:26px 36px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:15px;border-bottom:1px solid #bec6be;font-size:17px}
+small,.mini{font-size:11px;letter-spacing:1.55px;font-weight:650;text-transform:uppercase;color:#50645c}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(29px,4.2vw,48px);font-weight:550;letter-spacing:-1.7px;line-height:1.15;margin:23px 0 16px}
+nav{justify-content:flex-start;margin-bottom:16px;gap:7px}button{color:inherit;font:inherit;cursor:pointer;background:transparent;padding:8px 16px;border:1px solid #aeb9af;border-radius:22px}
+#choose{color:white;background:#203d39;border-color:#203d39}button:hover{border-color:#203d39}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #cb742e;outline-offset:2px}
+section{display:grid;grid-template-columns:1.65fr 1fr;border:1px solid #d5d9d1;border-radius:20px;overflow:hidden;background:#fffefa}
+figure{min-width:0;background:#e6ebe4;padding:18px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:13px}
+#stage{position:relative;width:100%;margin:auto;cursor:crosshair;touch-action:manipulation;user-select:none;background:#d3d9ce}
+#stage img,#stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#stage img[hidden]{display:none}figcaption{text-align:center;font-size:13px}#filename{overflow-wrap:anywhere;max-width:100%;text-align:center}
+figcaption b{display:inline-block;margin:0 6px}article{padding:26px 28px}h2{font-size:23px;letter-spacing:-.7px;line-height:1.15;font-weight:580;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:17px 0}
+label{font-size:13px;color:#425650}input{display:block;width:100%;margin-top:5px;border:1px solid #c5cdc3;background:white;border-radius:8px;color:#203d39;padding:8px 9px;font:16px/1.25 -apple-system,sans-serif}
+#result{border-top:1px solid #d5d9d1;padding-top:13px}#value{font-size:32px;line-height:1.25;letter-spacing:-1px;font-weight:560;color:#175d51}#error{font-size:14px;color:#41584d}
+#notice{font-size:13px;margin:13px 0 0;color:#685137;background:#f5efe2;border-radius:9px;padding:12px}
+#notice.bad{background:#ffebe3;color:#8f301f}footer{padding:14px 0;font-size:13px}details{border-top:1px solid #bec6be;padding:13px 0;font-size:14px;color:#465452}
+summary{cursor:pointer;font-weight:600}details p{margin:9px 0}article p{font-size:14px}
+@media(max-width:820px){main{padding:15px}article{padding:18px}section{grid-template-columns:1fr}button{font-size:13px;padding:7px 10px}figure{padding:12px}h1{letter-spacing:-1px}small,.mini{font-size:10px}}
+</style></head>
+<body><main>
+<header><b>Design-buro</b><small>Фото &nbsp; / &nbsp; Одна плоскость</small></header>
+<h1>Оценить размер по фото</h1>
+<nav aria-label="Действия">
+<input hidden type="file" id="file" accept="image/jpeg,image/png" style="display:none">
+<button id="choose">Выбрать фото</button><button id="demo">Пример</button>
+<button id="undo">Отменить точку</button><button id="another">Другой отрезок</button><button id="reset">Сбросить</button>
+</nav>
+<section>
+<figure>
+<div id="filename" class="mini"></div>
+<div id="stage"><img id="photo" hidden alt="Ваше фото" draggable="false">
+<svg id="map" role="img" aria-label="Разметка плоскости. Нажмите, чтобы поставить точку"></svg></div>
+<figcaption><b style="color:#175b50">1–4 · Рамка</b><b style="color:#8f4216">5–6 · Контроль</b><b style="color:#514395">7–8 · Замер</b></figcaption>
+</figure>
+<article>
+<div class="mini" id="step" aria-live="polite"></div><h2 id="title"></h2>
+<p>Обведите известный прямоугольник по часовой стрелке от верхнего левого угла. Внутри отметьте контрольный отрезок и затем искомый. Все размеры в мм.</p>
+<div class="grid">
+<label>Ширина 1–2<input id="w" inputmode="decimal" autocomplete="off"></label>
+<label>Высота 2–3<input id="h" inputmode="decimal" autocomplete="off"></label>
+<label>Контроль 5–6<input id="known" inputmode="decimal" autocomplete="off"></label>
+<label>Порог ошибки<input id="tolerance" inputmode="decimal" autocomplete="off"></label>
+</div>
+<div id="result" aria-live="polite"><div class="mini">Оценка длины 7–8</div>
+<div id="value">—</div><div id="error">Ошибка контроля —</div><div id="notice"></div></div>
+</article></section>
+<footer><span>Перетащите JPG или PNG на страницу. Файл остаётся на Mac.</span><strong>Только для эскиза. Для заказа и монтажа нужен обмер.</strong></footer>
+<details><summary>Когда результату нельзя доверять</summary>
+<p>Гомография корректирует перспективу одной плоской поверхности. Все восемь точек должны лежать на ней. Например, на фасаде шкафа можно сравнить расстояния между кромками. По этому же фото нельзя оценить выступ ручки или глубину корпуса.</p>
+<p>Измерьте контрольный отрезок независимо, желательно в другой части кадра. Ошибка контроля — модуль разности вычисленной и известной длины. Это не оценка погрешности остальных размеров. Бочкообразные искажения объектива, наклон предмета и неточность кликов остаются.</p>
+<p>Для этого эксперимента стороны рамки допускаются от 10 до 100 000 мм. Рамка должна занимать не менее 4 % кадра. Порог задайте заранее, не более 5 % контрольной длины и не более 100 мм. При сильном ракурсе или слишком коротком отрезке используйте другой снимок.</p>
+</details></main>
+<script>
+"use strict";
+const sub=([x,y],[a,b])=>[x-a,y-b];
+const cross=([x,y],[a,b])=>x*b-y*a;
+const dist=(a,b)=>Math.hypot(...sub(a,b));
+function check(ok,msg){if(!ok)throw Error(msg)}
+// Express each pixel in the A→B, A→D basis, then undo the projective weights.
+function rectify(points,W,H){
+  const [A,B,C,D]=points, q=[A,B,C,D];
+  check(q.every(([x,y])=>x>=0&&x<=W&&y>=0&&y<=H),"Углы должны быть внутри фотографии.");
+  const minSide=Math.max(24,.035*Math.hypot(W,H));
+  for(let i=0;i<4;i++){
+    const a=q[i],b=q[(i+1)%4],c=q[(i+2)%4];
+    check(dist(a,b)>=minSide && cross(sub(b,a),sub(c,b))>.12*dist(a,b)*dist(b,c),
+          "Проверьте порядок углов. Нужен выпуклый прямоугольник без острых ракурсов.");
+  }
+  check(A[0]<B[0]&&D[0]<C[0]&&A[1]<D[1]&&B[1]<C[1],"Начните слева сверху, затем идите вправо и вниз.");
+  const u=sub(B,A),v=sub(D,A),det=cross(u,v);
+  const basis=p=>[cross(sub(p,A),v)/det,cross(u,sub(p,A))/det];
+  const [m,n]=basis(C),t=m+n-1;
+  check((m+n)*det/2>=.04*W*H,"Рамка слишком мала. Выберите более крупный ориентир.");
+  const k=m/t,l=n/t,s=[1,k,l,1/t];
+  check(t>0&&Math.max(...s)/Math.min(...s)<6,"Слишком сильная перспектива. Выберите другой кадр.");
+  return p=>{
+    const [a,b]=basis(p),z=1-a-b+a/k+b/l;
+    const x=a/k/z,y=b/l/z;
+    check(z>0&&x>0&&y>0&&x<1&&y<1,"Точки 5–8 должны быть строго внутри рамки.");
+    return [x,y];
+  };
+}
+function evaluate(pts,W,H,fields){
+  const result={};
+  if(pts.length<4)return result;
+  try{
+    const transform=rectify(pts,W,H);
+    const inside=pts.slice(4).map(transform);
+    const [w,h,known,tol]=fields;
+    check([w,h].every(d=>d>=10&&d<=100000)&&Math.max(w,h)/Math.min(w,h)<=30,
+          "Проверьте обе стороны рамки и единицы измерения.");
+    if(pts.length<6)return result;
+    const minSpan=Math.max(12,.018*Math.hypot(W,H));
+    const metric=inside.map(([x,y])=>[w*x,h*y]);
+    check(dist(pts[4],pts[5])>=minSpan,"Выберите более длинный контрольный отрезок.");
+    check(known>=1&&known<=Math.hypot(w,h),"Укажите длину контроля, которая помещается в рамке.");
+    check(tol>0&&tol<=Math.min(known*.05,100),"Задайте положительный порог до 5 % контроля и до 100 мм.");
+    result.error=Math.abs(dist(metric[0],metric[1])-known);
+    check(result.error<=tol+1e-8,"Контроль вышел за порог. Сверьте размеры, углы и плоскость съёмки.");
+    if(pts.length===8){
+      check(dist(pts[6],pts[7])>=minSpan,"Искомый отрезок слишком короткий для этого снимка.");
+      const same=(a,b)=>dist(pts[4],pts[a])<minSpan/2&&dist(pts[5],pts[b])<minSpan/2;
+      check(!same(6,7)&&!same(7,6),"Для контроля нужен отдельный известный отрезок.");
+      const length=dist(metric[2],metric[3]);
+      check(length>=1&&Number.isFinite(length),"Слишком малый или неопределённый размер.");
+      result.length=length;
+    }
+  }catch(e){result.issue=e.message}
+  return result;
+}
+// Independent synthetic camera applied to a 1200 × 800 mm reference rectangle.
+function project([x,y]){
+  const z=1+.0002*x-.00012*y;
+  return [(110+.74*x+.01*y)/z,(64+.08*x+.485*y)/z];
+}
+const sample=[[0,0],[1200,0],[1200,800],[0,800],[150,160],[748,160],[300,350],[900,600]].map(project);
+const $=id=>document.getElementById(id);
+const fields=["w","h","known","tolerance"].map($),stage=$("stage"),img=$("photo"),map=$("map");
+const prompts=["Верхний левый угол","Верхний правый угол","Нижний правый угол","Нижний левый угол",
+               "Начало контроля","Конец контроля","Начало замера","Конец замера","Все точки отмечены"];
+const colors=["#175b50","#ad501b","#584693"];
+let W,H,pts,synthetic,url,sequence=0;
+function line(p,color,width,closed=false){
+  return '<path d="M'+p.map(a=>a.join(",")).join("L")+(closed?"Z":"")+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
+}
+function drawing(){
+  let s='<rect width="900" height="600" fill="#d2dacf"/>';
+  for(let i=0;i<6;i++)for(let j=0;j<4;j++){
+    const x=i*200,y=j*200;
+    const quad=[[x,y],[x+200,y],[x+200,y+200],[x,y+200]].map(project);
+    s+='<polygon points="'+quad.join(" ")+'" fill="'+((i+j)%2?"#eee7d9":"#f8f3e8")+'" stroke="#bdb6a5" stroke-width="1.5"/>';
+  }
+  return s+line(sample.slice(4,6),"#ae7047",7)+line(sample.slice(6),"#877eac",7);
+}
+function draw(){
+  map.setAttribute("viewBox",[0,0,W,H].join(" "));
+  const unit=W/Math.max(stage.getBoundingClientRect().width,1);
+  let s=synthetic?drawing():"";
+  for(const [a,b,c] of [[0,4,0],[4,6,1],[6,8,2]]){
+    const part=pts.slice(a,b);
+    if(part.length>=2)s+=line(part,"white",4*unit,part.length===4)+line(part,colors[c],2.3*unit,part.length===4);
+  }
+  pts.forEach(([x,y],i)=>{
+    const col=colors[i<4?0:i<6?1:2];
+    const off=x+26*unit>W?-16:16,up=y<28*unit?16:-16;
+    s+='<g transform="translate('+x+' '+y+') scale('+unit+')"><circle r="4" fill="'+col+'" stroke="white" stroke-width="1.5"/>'+
+      '<g transform="translate('+off+' '+up+')"><circle r="10" fill="'+col+'" stroke="white" stroke-width="1"/>'+
+      '<text font-size="12" font-weight="650" fill="white" text-anchor="middle" y="4">'+(i+1)+'</text></g></g>';
+  });
+  map.innerHTML=s;
+}
+function update(message=""){
+  const n=pts.length;
+  const values=fields.map(el=>/^\d{1,6}([.,]\d{1,4})?$/.test(el.value.trim())?Number(el.value.trim().replace(",",".")):NaN);
+  const r=evaluate(pts,W,H,values);
+  $("step").textContent="Разметка · "+n+" из 8";
+  $("title").textContent=prompts[n];
+  $("undo").disabled=!n;
+  $("another").disabled=n<7;
+  $("value").textContent=r.length===undefined||message?"—":"≈ "+Math.round(r.length).toLocaleString("ru-RU")+" мм";
+  $("error").textContent="Ошибка контроля "+(r.error===undefined||message?"—":r.error.toLocaleString("ru-RU",{maximumFractionDigits:2})+" мм");
+  $("notice").classList.toggle("bad",Boolean(message||r.issue));
+  $("notice").textContent=message||r.issue||(n===8?"Это приблизительный размер. Отдельно сверьте его на месте.":"Ставьте точки по месту щелчка. Последнюю можно отменить.");
+  draw();
+}
+function reset(demo,name,width,height){
+  synthetic=demo; W=width; H=height; pts=demo?sample.slice():[];
+  img.hidden=demo;
+  $("filename").textContent=name;
+  stage.style.aspectRatio=W+" / "+H;
+  stage.style.maxWidth=560*W/H+"px";
+  fields.forEach((f,i)=>f.value=demo?[1200,800,600,5][i]:"");
+  update();
+}
+function example(){
+  sequence++;
+  if(url)URL.revokeObjectURL(url);
+  url=null;
+  img.removeAttribute("src");
+  reset(true,"Учебный пример · синтетическая проекция",900,600);
+}
+async function load(file){
+  if(!file)return;
+  const id=++sequence;
+  let next;
+  try{
+    check(file.size>0&&file.size<=40*1024*1024,"Выберите JPG или PNG размером до 40 МБ.");
+    const bytes=new Uint8Array(await file.slice(0,8).arrayBuffer());
+    const png=[137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v);
+    const jpeg=bytes[0]===255&&bytes[1]===216&&bytes[2]===255;
+    check(png||jpeg,"Поддерживаются только файлы JPG и PNG.");
+    next=URL.createObjectURL(file.slice(0,file.size,png?"image/png":"image/jpeg"));
+    const probe=new Image();
+    probe.src=next;
+    await probe.decode();
+    if(sequence!==id)return;
+    const w=probe.naturalWidth,h=probe.naturalHeight;
+    check(w*h<=80000000&&Math.min(w,h)>=120&&Math.max(w,h)/Math.min(w,h)<=6,"Нужен снимок от 120 пикселей по короткой стороне, до 80 Мп, без панорамы.");
+    if(url)URL.revokeObjectURL(url);
+    img.src=url=next;
+    next=null;
+    reset(false,file.name,w,h);
+  }catch(e){if(sequence===id)update(e instanceof DOMException?"Не удалось открыть снимок. Выберите другой файл.":e.message)}
+  finally{if(next)URL.revokeObjectURL(next)}
+}
+stage.onclick=e=>{
+  if(pts.length>=8)return;
+  const r=stage.getBoundingClientRect();
+  pts.push([(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]);
+  update();
+};
+$("choose").onclick=()=>$("file").click();
+$("file").onchange=e=>{load(e.target.files[0]);e.target.value=""};
+document.ondragover=e=>e.preventDefault();
+document.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0])};
+$("demo").onclick=example;
+$("undo").onclick=()=>{pts.pop();update()};
+$("another").onclick=()=>{pts=pts.slice(0,6);update()};
+$("reset").onclick=()=>{pts=[];fields.forEach(f=>f.value="");update()};
+fields.forEach(f=>f.oninput=()=>update());
+window.addEventListener("resize",draw);
+example();
+</script></body></html>
