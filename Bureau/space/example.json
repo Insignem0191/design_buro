@@ -1,0 +1,30 @@
+{
+  "unit": "mm",
+  "room": {
+    "xy": [[0,0],[3000,0],[3000,4000],[0,4000]], "z": [0,2600],
+    "survey_id": null, "source": "Синтетическая комната 3 × 4 м", "checked_by": null
+  },
+  "controls": [
+    {"name":"Стена с проёмом", "vertices":[0,1], "segments_mm":[1150,900,950], "target_mm":3000, "tolerance_mm":2, "source":"Тест A"},
+    {"name":"Диагональ", "vertices":[0,2], "target_mm":5000, "tolerance_mm":3, "source":"Тест B"}
+  ],
+  "states": {
+    "day": {
+      "items":[
+        {"id":"A", "parts":[{"rect":[0,1600,1000,1300], "z":[0,900]}],
+         "sku":"test-A", "source":"Тестовый блок", "variant":"основной", "checked_by":null,
+         "expected_xyz_mm":[1000,1300,900], "tolerance_mm":0},
+        {"id":"B", "parts":[{"rect":[1300,3000,500,500], "z":[0,450]}],
+         "expected_xyz_mm":[500,500,450], "tolerance_mm":0},
+        {"id":"C", "kind":"fixed", "parts":[{"rect":[0,1600,600,700],"z":[1500,1560]}]}
+      ],
+      "routes":[{"name":"Ось у стены","path":[[2400,600],[2400,3400]],"diameter_mm":900,"reserve_each_mm":10,"z":[0,2100]}],
+      "clearances":[{"between":["A","B"],"target_mm":300,"reserve_mm":10}]
+    }
+  },
+  "moves": [
+    {"name":"Напрямую", "state":"day", "id":"B","offsets":[[0,0],[-1000,-2200]],"reserve_mm":30,"alternative":true},
+    {"name":"В обход", "state":"day", "id":"B","offsets":[[0,0],[0,-2200],[-1000,-2200]],"reserve_mm":30}
+  ],
+  "pending":["Учебные величины. Обмер, товар и основания для допусков не подтверждены."]
+}
