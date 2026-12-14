@@ -12,6 +12,10 @@ if ai:
     args.pop(0)
 if args in (["--version"], ["-v"], ["--help"]):
     os.execv(EXEC, [str(EXEC), *args])
+# Blender 5.2.4 can crash in Metal detection before startup scripts run.
+if os.environ.get("CODEX_SANDBOX") == "seatbelt":
+    sys.exit("Blender 5.2.4: Metal может аварийно завершить запуск в песочнице Codex. "
+             "Запустите Blender в сеансе macOS или разрешите запуск этой команды вне песочницы.")
 pre = args[:args.index("--")] if "--" in args else args
 background = "--background" in pre or "-b" in pre
 profile = Path.home() / "Library/Application Support/Design-buro/5.2"
