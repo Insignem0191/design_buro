@@ -59,7 +59,7 @@ MCP поддерживает исполнение Python в Blender. Просм�
 ./Bureau/blender -b -P .agents/skills/blender-core/scripts/env_report.py
 .buro/env/bin/python -IB Bureau/doctor.py --full
 .buro/env/bin/python -IB Bureau/examples.py figma
-.buro/env/bin/python -IB knowledge/kb.py "П-44" --country RU --section series
+.buro/env/bin/python -B knowledge/kb.py "П-44" --country RU --section series
 ~~~
 
 Расширенная проверка запускает два временных профиля, проверяет соединение, отсутствие доступа через чужой тестовый профиль и совпадение основных параметров. Она не доказывает наличие доверия к папке у второго реального пользователя. Если Codex не видит подключение, проверьте папку, доверие к проекту и новый чат. Если MCP виден, но нет сцены, откройте общий Blender из своей учётной записи. При работе с CLI используйте команду `codex mcp get buro_blender`.
