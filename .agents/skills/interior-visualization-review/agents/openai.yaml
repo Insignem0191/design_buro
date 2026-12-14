@@ -1,0 +1,4 @@
+interface:
+  display_name: "Проверка интерьерных визуализаций"
+  short_description: "Правки интерьера, материалов и света в Blender"
+  default_prompt: "Используй $interior-visualization-review, чтобы внести правки в рабочую сцену, проверить свет и материалы и обновить затронутые ракурсы."
