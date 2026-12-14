@@ -18,6 +18,9 @@ for lib in bpy.data.libraries:
     assert not any(v.users for v in lib.users_id), lib.name
 images = [image for image in bpy.data.images if image.source == "FILE" and image.users]
 assert all(image.packed_file for image in images)
+backdrop = scene.objects['Detail.085'].active_material.node_tree.nodes['Image Texture'].image
+assert backdrop.name == 'Crowns.png' and backdrop.packed_file
+assert not any('urban_courtyard' in image.name for image in images)
 print("Упакованных изображений", len(images), flush=True)
 
 def bounds(obj):
