@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design-buro · Как передвинуть столик</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ec;color:#202e2c;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1070px;margin:auto;padding:26px 36px}
+header,footer,.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:15px;border-bottom:1px solid #bec6be}header b{font-size:17px;letter-spacing:-.4px}
+.mini,small{font-size:11px;letter-spacing:1.55px;font-weight:650;text-transform:uppercase}small{color:#586860}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,4.2vw,48px);font-weight:550;letter-spacing:-1.7px;line-height:1.15;margin:23px 0 16px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}button{color:inherit;font:inherit;cursor:pointer;background:transparent;padding:8px 18px;border:1px solid #b4bdb4;border-radius:22px}
+button[aria-pressed=true]{color:white;background:#203d39;border-color:#203d39}
+button:focus-visible{outline:3px solid #cb742e}button:hover{border-color:#203d39}
+section{display:grid;grid-template-columns:1.08fr 1fr;border:1px solid #d5d9d1;border-radius:20px;overflow:hidden;background:#fffefa}
+figure{margin:0;padding:16px;background:#e6ebe4;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}
+svg{display:block;width:100%;height:auto;max-height:510px}figcaption{font-size:12px;color:#51645c;text-align:center;max-width:375px}
+article{padding:30px 32px}h2{font-size:29px;font-weight:550;line-height:1.12;letter-spacing:-.85px;margin:9px 0 14px}
+#value{font-size:36px;font-weight:560;letter-spacing:-1.2px;margin:6px 0}#detail{color:#435650}
+#stats{margin:20px 0 14px;border-top:1px solid #d5d9d1}#stats div{padding:9px 0;border-bottom:1px solid #d5d9d1;font-variant-numeric:tabular-nums;font-size:14px}
+#stats b{font-weight:600}#stats span{color:#586860}#note{font-size:13px;margin:12px 0;color:#685137;background:#f5efe2;border-radius:9px;padding:13px}
+footer{padding:16px 0;font-size:13px}a{color:#1f6259;text-underline-offset:3px}footer a+a{margin-left:18px}
+details{border-top:1px solid #bec6be;padding:13px 0;font-size:14px;color:#465452}summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0}code{overflow-wrap:anywhere;font-size:12px}#legend{color:#51645c}
+@media(max-width:740px){main{padding:16px}article{padding:21px}section{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}button{padding:7px 4px}svg{max-height:390px}h2{font-size:25px}h1{letter-spacing:-1px}.mini,small{font-size:10px}header b{font-size:15px}}
+</style></head>
+<body><main>
+<header><b>Design-buro</b><small>Проверка IFC &nbsp; / &nbsp; гостиная-спальня</small></header>
+<h1>Как передвинуть столик</h1>
+<nav aria-label="Сценарии"><button data-mode="day">День</button><button data-mode="direct">По прямой</button><button data-mode="detour">В обход</button><button data-mode="night">Ночь</button></nav>
+<section>
+<figure><svg id="map" role="img" aria-label="План комнаты, вид сверху"></svg><figcaption id="legend"></figcaption></figure>
+<article aria-live="polite">
+<div id="label" class="mini"></div><h2 id="title"></h2>
+<p id="detail"></p><div id="value"></div>
+<div id="stats"></div><div id="note"></div>
+</article></section>
+<footer><span id="size"></span><span><a href="layout.json">Исходная геометрия</a><a href="checks.json">Протокол расчёта</a></span></footer>
+<details><summary>Что проверено и где границы расчёта</summary>
+<p>Учебная пара Studio.ifc и Open.ifc. Обмера и подтверждённых артикулов нет. Два положения мебели сопоставлены по GlobalId. Высота учитывается отдельно для каждой выпуклой проекции детали. Часть навесных и мелких элементов скрыта на схеме для читаемости.</p>
+<p>М1 — шкаф, М2 — письменный стол, М3 — кресло, М4 — диван, М5 — столик, М6 — тумба, Р1 — радиатор. Ноль координат находится в левом нижнем углу помещения. X направлен вправо, Y вверх. Все линейные размеры приведены в мм.</p>
+<p>Расчёт перемещения охватывает все точки прямых отрезков при постоянной высоте и ориентации. Круглый столик описан снаружи многоугольником, который касается окружности по осям. Заливка показывает полосу движения столешницы. Зазоры считаются с учётом высоты. Заданный для сравнения просвет 900 мм служит примером и не подтверждает нормативное соответствие.</p>
+<p>Не проверены дверное полотно в движении, раскладка механизма дивана, монтажные допуски, шторы и путь человека. Нужны данные о покрытии пола и нижней отметке опор. Выдача для монтажа заблокирована.</p><code id="hash"></code>
+</details>
+</main><script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const [x0,y0,x1,y1]=data.room, width=x1-x0,height=y1-y0;
+const point=([x,y])=>[x,y1-y+y0].join(',');
+const mm=value=>Math.round(value)+' мм';
+const words=(id,message)=>$(id).textContent=message;
+const attr=(points)=>points.map(point).join(' ');
+function poly(rings,fill,stroke='#73837b',line=10){
+  const d=rings.map(r=>'M'+r.map(point).join('L')+'Z').join(' ');
+  return '<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+line+'" fill="'+fill+'" fill-rule="evenodd"/>';
+}
+function text(x,y,label,color='#354640',size=122){
+  return '<text x="'+x+'" y="'+(y1-y+y0)+'" text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="570" fill="'+color+'">'+label+'</text>';
+}
+function circle([x,y],r,fill,edge,extra=''){
+  return '<circle cx="'+x+'" cy="'+(y1-y+y0)+'" r="'+r+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="16" '+extra+'/>';
+}
+function draw(mode){
+  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  const moving=['direct','detour'].includes(mode), night=mode==='night', day=night?data.night:data.day, move=data[mode];
+  const {bounds,polygons,table,radius}=day;
+  const blocked=moving&&!move.result.fits;
+  const accent=blocked?'#b53a29':moving?'#14665a':'#83551a';
+  const map=$('map');
+  map.setAttribute('viewBox',[x0-170,y0-115,width+340,height+240].join(' '));
+  let html='<defs><pattern id="grid" width="500" height="500" patternUnits="userSpaceOnUse" y="'+y1+'"><path d="M500 0H0V500" stroke="#deded6" stroke-width="8" fill="none"/></pattern></defs>';
+  html+='<rect x="'+x0+'" y="'+y0+'" width="'+width+'" height="'+height+'" fill="#fffdf7" stroke="#233d38" stroke-width="44"/><rect x="'+x0+'" y="'+y0+'" width="'+width+'" height="'+height+'" fill="url(#grid)"/>';
+  for (const k of ['П3','Р1','М1','М2','М3','М4','М6']){
+    const b=bounds[k];
+    html+=poly(polygons[k],k==='М4'?'#d2c0ab':k==='П3'?'#85543d':'#d7e0da');
+    if(k!=='П3')html+=text((b[0]+b[2])/2,(b[1]+b[3])/2+(k==='М4'?300:0),k,'#3b4e45',k==='Р1'?100:145);
+  }
+  let stats=[];
+  if(moving){
+    const pts=move.path, result=move.result;
+    html+='<polyline points="'+attr(pts)+'" stroke="'+accent+'" stroke-opacity=".16" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(2*radius)+'" fill="none"/>';
+    html+=poly(move.conflict,'#ce493b99','#ad3528',16);
+    html+=circle(pts.at(-1),radius,'#fffdf7',accent,'stroke-dasharray="48 26"');
+    html+='<polyline points="'+attr(pts)+'" fill="none" stroke="'+accent+'" stroke-width="23" stroke-dasharray="53 34"/>';
+    pts.slice(1).forEach((p,i)=>{
+      stats.push(['К точке '+(i+1)+' · '+p.join(' / '),result.legs[i].hits.length?'Задет '+result.legs[i].hits.join(', '):'запас '+mm(result.legs[i].gap_mm)]);
+    });
+    const sofa=result.hits.includes('М4');
+    words('title',blocked?(sofa?'Столик заденет диван':'Есть препятствие или не хватает места'):'Перемещение при сложенном диване');
+    words('label',blocked?'Конфликт · М5 / '+(result.hits.join(', ')||'зазоры'):'Вариант для проверки на месте');
+    words('detail',blocked?(sofa&&mode==='direct'?'Пока диван сложен, на прямом пути столик пересекает его угол. Сравните с вариантом «В обход».':'Сверьте выделенную область и ограничения в протоколе.'):(mode==='detour'?'По расчёту столик можно переместить влево к точке 1, затем к входу до точки 2 и влево до точки 3. Полный переход к ночному положению пока не подтверждён.':'Перенос по прямой проходит по заданной геометрии. Полный переход к ночному положению требует проверки.'));
+    words('value',blocked?'Путь перекрыт':'Мин. запас '+mm(result.gap_mm));
+    words('legend',blocked?'Красным выделено пересечение на пути столешницы. Пунктирный круг показывает цель.':'Зелёная полоса показывает путь столешницы. Цифры обозначают точки поворота и финиш.');
+    words('note','Низ опоры в IFC меняется с '+mm(data.day.base)+' до '+mm(data.night.base)+'. В расчёт включены обе высоты. Проверьте опору, покрытие пола, место для человека и механизм дивана.');
+  } else {
+    const [a,b,base]=day.gap, gap=b-a,y=base+405;
+    html+='<path d="M'+point([a,y])+'H'+b+'M'+point([a,base])+'v-465 M'+point([b,base-70])+'v-535" stroke="'+accent+'" stroke-width="14" fill="none"/>';
+    html+=text((a+b)/2,y+159,Math.round(gap),accent,163);
+    words('label',night?'После раскладывания · М4 и М6':'До перемещения · М5 и М6');
+    words('title',night?'От кровати до тумбы':'От столика до тумбы');
+    words('detail','Расстояние по горизонтали между крайними точками. Это местный просвет. Свободный маршрут через комнату требует отдельной проверки.');
+    words('value',mm(gap));
+    stats=[['До ориентира '+mm(data.target),mm(data.target-gap)],['От спинки до шпона',mm(day.panel)],['Над шкафом М1',mm(day.headroom)]];
+    words('legend','Показан просвет между габаритными проекциями с выносными линиями. Шаг сетки 500 мм.');
+    words('note','В модели '+day.count+' проверяемых объектов. Пересечений и выходов за границы — '+day.static+'. Высота шкафа требует проверки сборки. Ориентир '+mm(data.target)+' выбран для сравнения.');
+  }
+  html+=circle(table,radius,'#215b51','#16473e')+text(table[0],table[1],'М5','#fffdf7',145);
+  if(moving)move.path.slice(1).forEach((p,i)=>{
+    html+=circle(p,94,accent,'#fffdf7')+text(p[0],p[1],String(i+1),'white',119);
+  });
+  map.innerHTML=html;map.setAttribute('aria-label',$('title').textContent+'. '+$('legend').textContent);
+  $('value').style.color=$('label').style.color=accent;
+  $('stats').replaceChildren();
+  for(const [a,b] of stats){
+    const row=document.createElement('div');row.className='between';
+    for(const [tag,msg] of [['span',a],['b',b]]){const el=document.createElement(tag);el.textContent=msg;row.append(el)}
+    $('stats').append(row);
+  }
+}
+words('size',width+' × '+mm(height)+' · '+(width*height/1e6).toFixed(2).replace('.',',')+' м² · учебный проект');
+words('hash','SHA-256 · Studio.ifc '+data.day.sha+' · Open.ifc '+data.night.sha);
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>draw(b.dataset.mode));
+draw('direct');
+</script></body></html>

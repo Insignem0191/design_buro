@@ -1,0 +1,14 @@
+output/
+private/
+inputs/
+.venv/
+__pycache__/
+*.py[cod]
+*.blend
+*.blend1
+*.pdf
+*.zip
+*.exr
+.env
+.env.*
+.DS_Store

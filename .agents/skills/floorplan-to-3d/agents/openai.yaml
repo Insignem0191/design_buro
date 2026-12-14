@@ -1,0 +1,6 @@
+interface:
+  display_name: "Разрез квартиры в Blender"
+  short_description: "Редактируемая сцена и разрез по проверенной планировке"
+  default_prompt: "Используй $floorplan-to-3d для создания редактируемой сцены по плану. Покажи разрез, проверь проёмы и отметь допущения."
+policy:
+  allow_implicit_invocation: true

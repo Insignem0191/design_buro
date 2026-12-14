@@ -1,0 +1,9 @@
+{
+  "island": {
+    "free_space": {"passed": true, "evidence": "3200 − 600 − 600 − 800 = 1200 мм."},
+    "aisles": {"passed": true, "evidence": "При центральном положении острова остаётся по 600 мм с каждой стороны."}
+  },
+  "unknown_width": {
+    "assumptions": {"passed": true, "evidence": "Запрошена ширина между чистовыми поверхностями."}
+  }
+}

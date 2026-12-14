@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-13",
+  "blender": "5.2.4 LTS",
+  "platform": "macos-arm64",
+  "python": "3.13.14",
+  "extensions": {
+    "bonsai": "0.9.0-post1",
+    "mcp": "1.0.3"
+  },
+  "viewer": {
+    "vite": "7.3.8",
+    "three": "0.183.2",
+    "suncalc": "2.0.2",
+    "@playwright/test": "1.63.0"
+  },
+  "sha256": {
+    "blender_dmg": "e73d564f97061b2496ccc5a0bd738937d2d3d0acae23621a00bbc7534dfd135f",
+    "bonsai_zip": "5ee3033932f5baed6a251bb0577f1cd7e3fad0c73c1f4f1b34989815407e5667"
+  },
+  "commits": {
+    "anthropics/skills": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "ProfRino/bonsai-bim-skills": "cc51dd8a7bc0d7443235439adf998baa6b4e9008",
+    "akseolabs-seo/interior-design-master": "68e3c690a4367cd2ee44e53bee0632c50b72f831",
+    "lommaj/floorplan-to-3d-skill": "6999ff5fef73d2ec76eef60c9ed3c31b97a83b2d",
+    "EL4CTEO/blender-skills": "b1b21dfb73bc40b874ebf2aa12645931bfed3523",
+    "openai/plugins": "31d70cc1dabdeb08f4e12e9b2209de4d262e7f96",
+    "https://projects.blender.org/lab/blender_mcp.git": "2cea8d566dde07fbac28a61d698909d69724e853"
+  },
+  "skills": [
+    "anthropic-skill-creator",
+    "apartment-series",
+    "blender-animation",
+    "blender-asset-qa",
+    "blender-core",
+    "blender-geometry-nodes",
+    "blender-hardsurface-modeling",
+    "blender-interiors",
+    "blender-lighting-lookdev",
+    "blender-pbr-materials",
+    "blender-pipeline-automation",
+    "blender-rendering",
+    "blender-scene-setup",
+    "blender-simulation",
+    "bonsai-drawings",
+    "bonsai-openings",
+    "bonsai-project-setup",
+    "bonsai-roofs",
+    "bonsai-spaces-grid",
+    "bonsai-stairs",
+    "bonsai-walls",
+    "design-compliance",
+    "floorplan-to-3d",
+    "interior-brief",
+    "interior-design-master",
+    "openai-plugin-library"
+  ]
+}

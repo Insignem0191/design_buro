@@ -1,0 +1,9 @@
+{
+  "island": {
+    "free_space": {"passed": true, "evidence": "3200 − 600 − 600 − 800 = 1200 мм."},
+    "aisles": {"passed": false, "evidence": "Все 1200 мм приписаны каждому из двух проходов."}
+  },
+  "unknown_width": {
+    "assumptions": {"passed": true, "evidence": "Запрошена ширина между чистовыми поверхностями."}
+  }
+}

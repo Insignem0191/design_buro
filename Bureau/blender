@@ -1,0 +1,4 @@
+#!/bin/zsh
+set -eu
+ROOT="${0:A:h:h}"
+exec "$ROOT/.buro/env/bin/python" -IB "$ROOT/Bureau/launch.py" "$@"
