@@ -1,32 +1,32 @@
 # Base Bureau · П-44 · Однокомнатная квартира · ОВ-01 / Р16
 
-Гостиная-спальня в учебной планировке однокомнатной квартиры серии П-44. Пробный выпуск от 16 декабря 2026 года. Чистовой контур по модели 3430 × 5530 мм, высота 2640 мм. В комплекте 16 чертежей и обложка.
+Гостиная-спальня в учебной планировке однокомнатной квартиры серии П-44. Пробный выпуск от 16 декабря 2026 года. Оформление обновлено 17 декабря. Чистовой контур по модели 3430 × 5530 мм, высота 2640 мм. В комплекте 16 чертежей и обложка.
 
 [Альбом А3](output/pdf/OV-01-R16-A3.pdf) · [Сводная ведомость позиций](Schedule.csv)
 
 В общем PDF нажмите «Альбом чертежей» на обложке, чтобы открыть ведомость. Выберите строку для перехода к чертежу. Название листа в нижнем штампе возвращает к ведомости. Для печати выберите А3 и масштаб 100 %. Сверьте контрольный отрезок 100 мм на листе 1.
 
-На обложке — дневной вид гостиной-спальни из сцены BB-Walnut-R06.blend, камера H15, 4200 × 2970 пикселей. Обозначение серии П-44 вычерчено в векторе, подписи набраны Avenir Next. Для чертежей использован [OpenGost Type B](https://fontinfo.opensuse.org/fonts/OpenGostTypeBRegular.html). Лист 17 содержит ведомость отделки. В CSV собраны 36 позиций с номерами листов, на которых стоят их марки.
+На обложке — дневной вид гостиной-спальни из сцены BB-Walnut-R06.blend, камера H15, 4200 × 2970 пикселей. Обозначение серии П-44 вычерчено в векторе, подписи набраны Avenir Next. Для чертежей использован [OpenGost Type B](https://fontinfo.opensuse.org/fonts/OpenGostTypeBRegular.html). Виды 1-а и 1-в относятся к стенам А и В, виды 1-б и 1-г — к стенам Б и Г. Лист 17 содержит сводную ведомость чистовой отделки. В CSV собраны 36 позиций с номерами листов, на которых стоят их марки.
 
-| Лист | Содержание | Печать | На телефон |
-| --- | --- | --- | --- |
-| — | Обложка | [PDF](Drawings/PDF/OV-01-R16-00.pdf) | [JPG](Drawings/JPEG/OV-01-R16-00.jpg) |
-| 1 | Общие данные | [PDF](Drawings/PDF/OV-01-R16-01.pdf) | [JPG](Drawings/JPEG/OV-01-R16-01.jpg) |
-| 2 | Обмерные данные | [PDF](Drawings/PDF/OV-01-R16-02.pdf) | [JPG](Drawings/JPEG/OV-01-R16-02.jpg) |
-| 4 | Расстановка мебели. День | [PDF](Drawings/PDF/OV-01-R16-04.pdf) | [JPG](Drawings/JPEG/OV-01-R16-04.jpg) |
-| 4.1 | Аксонометрии планировки | [PDF](Drawings/PDF/OV-01-R16-04.1.pdf) | [JPG](Drawings/JPEG/OV-01-R16-04.1.jpg) |
-| 5 | План укладки паркета | [PDF](Drawings/PDF/OV-01-R16-05.pdf) | [JPG](Drawings/JPEG/OV-01-R16-05.jpg) |
-| 7 | Отделка стен | [PDF](Drawings/PDF/OV-01-R16-07.pdf) | [JPG](Drawings/JPEG/OV-01-R16-07.jpg) |
-| 8 | Потолок и ниша карниза | [PDF](Drawings/PDF/OV-01-R16-08.pdf) | [JPG](Drawings/JPEG/OV-01-R16-08.jpg) |
-| 10 | Размещение светильников | [PDF](Drawings/PDF/OV-01-R16-10.pdf) | [JPG](Drawings/JPEG/OV-01-R16-10.jpg) |
-| 11 | Группы освещения | [PDF](Drawings/PDF/OV-01-R16-11.pdf) | [JPG](Drawings/JPEG/OV-01-R16-11.jpg) |
-| 12 | Розетки и выключатель | [PDF](Drawings/PDF/OV-01-R16-12.pdf) | [JPG](Drawings/JPEG/OV-01-R16-12.jpg) |
-| 14 | Развёртки стен А и В | [PDF](Drawings/PDF/OV-01-R16-14.pdf) | [JPG](Drawings/JPEG/OV-01-R16-14.jpg) |
-| 15 | Диванная зона. Разрез 1–1 | [PDF](Drawings/PDF/OV-01-R16-15.pdf) | [JPG](Drawings/JPEG/OV-01-R16-15.jpg) |
-| 16 | Развёртки стен Б и Г | [PDF](Drawings/PDF/OV-01-R16-16.pdf) | [JPG](Drawings/JPEG/OV-01-R16-16.jpg) |
-| 17 | Ведомость отделки | [PDF](Drawings/PDF/OV-01-R16-17.pdf) | [JPG](Drawings/JPEG/OV-01-R16-17.jpg) |
-| 18.2 | Д1. Дверной блок и переход пола | [PDF](Drawings/PDF/OV-01-R16-18.2.pdf) | [JPG](Drawings/JPEG/OV-01-R16-18.2.jpg) |
-| 18.3 | М6. ТВ-тумба и сервисный отсек | [PDF](Drawings/PDF/OV-01-R16-18.3.pdf) | [JPG](Drawings/JPEG/OV-01-R16-18.3.jpg) |
+| Лист | Наименование | Примечание | Печать | На телефон |
+| --- | --- | --- | --- | --- |
+| — | Обложка |  | [PDF](Drawings/PDF/OV-01-R16-00.pdf) | [JPG](Drawings/JPEG/OV-01-R16-00.jpg) |
+| 1 | Общие данные |  | [PDF](Drawings/PDF/OV-01-R16-01.pdf) | [JPG](Drawings/JPEG/OV-01-R16-01.jpg) |
+| 2 | Обмерные данные | 1:30 | [PDF](Drawings/PDF/OV-01-R16-02.pdf) | [JPG](Drawings/JPEG/OV-01-R16-02.jpg) |
+| 4 | Планировочное решение | План мебели · 1:25 | [PDF](Drawings/PDF/OV-01-R16-04.pdf) | [JPG](Drawings/JPEG/OV-01-R16-04.jpg) |
+| 4.1 | Планировочное решение | 3D-виды | [PDF](Drawings/PDF/OV-01-R16-04.1.pdf) | [JPG](Drawings/JPEG/OV-01-R16-04.1.jpg) |
+| 5 | План чистовой отделки полов | 1:25, 1:10 | [PDF](Drawings/PDF/OV-01-R16-05.pdf) | [JPG](Drawings/JPEG/OV-01-R16-05.jpg) |
+| 7 | План чистовой отделки стен | 1:25 | [PDF](Drawings/PDF/OV-01-R16-07.pdf) | [JPG](Drawings/JPEG/OV-01-R16-07.jpg) |
+| 8 | План чистовой отделки потолков | 1:25, 1:5 | [PDF](Drawings/PDF/OV-01-R16-08.pdf) | [JPG](Drawings/JPEG/OV-01-R16-08.jpg) |
+| 10 | План расположения осветительного оборудования | 1:25 | [PDF](Drawings/PDF/OV-01-R16-10.pdf) | [JPG](Drawings/JPEG/OV-01-R16-10.jpg) |
+| 11 | План привязки групп включения освещения к выключателям | 1:25 | [PDF](Drawings/PDF/OV-01-R16-11.pdf) | [JPG](Drawings/JPEG/OV-01-R16-11.jpg) |
+| 12 | Сводный план электрических цепей | 1:25 | [PDF](Drawings/PDF/OV-01-R16-12.pdf) | [JPG](Drawings/JPEG/OV-01-R16-12.jpg) |
+| 14 | Развертки. Гостиная-спальня | Стены А, В · 1:25 | [PDF](Drawings/PDF/OV-01-R16-14.pdf) | [JPG](Drawings/JPEG/OV-01-R16-14.jpg) |
+| 15 | Разрез 1-1. Гостиная-спальня | Вид к окну · 1:20 | [PDF](Drawings/PDF/OV-01-R16-15.pdf) | [JPG](Drawings/JPEG/OV-01-R16-15.jpg) |
+| 16 | Развертки. Гостиная-спальня | Стены Б, Г · 1:25 | [PDF](Drawings/PDF/OV-01-R16-16.pdf) | [JPG](Drawings/JPEG/OV-01-R16-16.jpg) |
+| 17 | Сводная ведомость чистовой отделки |  | [PDF](Drawings/PDF/OV-01-R16-17.pdf) | [JPG](Drawings/JPEG/OV-01-R16-17.jpg) |
+| 18.2 | Схема 2. Дверной блок | Д1 · 1:10, 1:20, 1:5 | [PDF](Drawings/PDF/OV-01-R16-18.2.pdf) | [JPG](Drawings/JPEG/OV-01-R16-18.2.jpg) |
+| 18.3 | Схема 3. ТВ-тумба | М6 · 1:10, 1:5 | [PDF](Drawings/PDF/OV-01-R16-18.3.pdf) | [JPG](Drawings/JPEG/OV-01-R16-18.3.jpg) |
 
 ## Принятые решения
 
