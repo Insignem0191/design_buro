@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" xml:lang="ru">
+  <title>ОВ-01. Обмерные данные</title>
+  <desc>Обмерный план 1:25 и аксонометрический разрез существующего состояния гостиной-спальни.</desc>
+  <defs>
+    <style>
+      @font-face { font-family: "OpenGost"; src: url("OpenGostTypeB-Regular.ttf") format("truetype"); }
+      text { font-family: "OpenGost", "Arial Narrow", sans-serif; fill: #222; font-size: 3.65px; }
+      path, line, rect, polygon, circle { stroke-linejoin: round; }
+      .center { text-anchor: middle; }
+      .title { font-size: 5.2px; }
+      .small { font-size: 3.15px; }
+      .stamp { font-size: 2.35px; }
+      .frame { fill: none; stroke: #414141; stroke-width: .28; }
+      .table { fill: none; stroke: #555; stroke-width: .17; }
+      .cut { fill: #858585; stroke: #282828; stroke-width: .35; }
+      .detail { fill: none; stroke: #333; stroke-width: .23; }
+      .fine { fill: none; stroke: #686868; stroke-width: .15; }
+      .hidden { stroke-dasharray: 1.3 .8; }
+      .dim { fill: none; stroke: #494949; stroke-width: .15; }
+      .dim text { stroke: none; }
+      .tick { fill: none; stroke: #494949; stroke-width: .25; }
+      .notes text { fill: #a02622; }
+      .face { stroke: #747474; stroke-width: .21; }
+      .top { fill: #858585; stroke: #666; stroke-width: .19; }
+    </style>
+    <path id="tick" class="tick" d="M-.72 .72L.72-.72"/>
+    <path id="rib" d="M0 94V640" fill="none" stroke="#999" stroke-width="7"/>
+  </defs>
+
+  <rect width="420" height="297" fill="#fff"/>
+
+  <g id="sheet">
+    <rect class="frame" x="20" y="5" width="395" height="287"/>
+    <g class="table">
+      <path d="M235 5v38h180M235 15h180M235 22h180M235 32h180M253 15v17M342 15v28M377 15v28"/>
+      <path d="M235 292v-15h180M247 277v15M260 277v15M274 277v15M288 277v15M307 277v15M321 277v15M402 277v15M235 283h86M235 287.5h86M402 283h13"/>
+    </g>
+    <g class="center">
+      <text x="325" y="11.5" font-size="3.9">Экспликация помещений. Обмерный план</text>
+      <text x="244" y="19.7" class="small">Номер</text>
+      <text x="297.5" y="19.7" class="small">Наименование</text>
+      <text x="359.5" y="19.7" class="small">Площадь, м²</text>
+      <text x="396" y="19.7" class="small">Комментарий</text>
+      <text x="244" y="28.4">1</text>
+      <text x="359.5" y="28.4">18,97</text>
+      <text x="359.5" y="39">18,97</text>
+      <text x="361.5" y="286" font-size="4.25">Обмерные данные</text>
+      <text x="408.5" y="281" class="stamp">Лист</text>
+      <text x="408.5" y="289">2</text>
+    </g>
+    <text x="257" y="28.4">Гостиная-спальня</text>
+    <text x="239" y="39" class="small">Всего помещений: 1</text>
+    <text x="238" y="281" class="stamp">Тест</text>
+    <text x="277" y="281" class="stamp">ОВ-01</text>
+    <text x="238" y="290.65" class="stamp">Изм.</text>
+    <text x="250" y="290.65" class="stamp">Кол. уч.</text>
+    <text x="263" y="290.65" class="stamp">Лист</text>
+    <text x="277" y="290.65" class="stamp">№ док.</text>
+    <text x="291" y="290.65" class="stamp">Подпись</text>
+    <text x="310" y="290.65" class="stamp">Дата</text>
+    <text x="415" y="295" class="stamp" text-anchor="end">Формат А3</text>
+  </g>
+
+  <g id="survey-plan">
+    <text x="125.6" y="22.9" class="title center">План обмерный (1 : 25)</text>
+    <!-- Faces of walls P=100. Clear shell 3430 × 5530. -->
+    <path class="cut" d="M80.2 31H53V260.2H152.2V256.2H57V35H80.2Z"/>
+    <path class="cut" d="M171 31H198.2V260.2H188.2V256.2H194.2V35H171Z"/>
+    <g id="window-and-radiator">
+      <path class="detail" d="M80.2 31.7H171V34.5H80.2ZM81.4 32.65H169.8M81.4 33.65H169.8M81.4 31.7v2.8M169.8 31.7v2.8M107.5 31.7v2.8M108.5 31.7v2.8"/>
+      <path class="detail" d="M79 35v7.2h93.2V35"/>
+      <rect x="97.72" y="37.12" width="55.88" height="4.60" class="fine hidden"/>
+    </g>
+    <g id="door">
+      <path class="detail" d="M152.2 256.2h1.2v4h-1.2M188.2 256.2H187v4h1.2"/>
+      <path class="fine" d="M153.4 256.2A33.6 33.6 0 0 0 187 289.8"/>
+      <path class="detail" d="M187 256.2h-1.55v33.6H187Z"/>
+      <path class="fine" d="M185.45 287.3h-1.15"/>
+    </g>
+
+    <g id="dimensions" class="dim center">
+      <path d="M57 44v21M80.2 37.5v15.5M171 37.5v15.5M194.2 44v21M55.2 51h140.8M55.2 62.5h140.8"/>
+      <use href="#tick" x="57" y="51"/><use href="#tick" x="80.2" y="51"/><use href="#tick" x="171" y="51"/><use href="#tick" x="194.2" y="51"/>
+      <use href="#tick" x="57" y="62.5"/><use href="#tick" x="194.2" y="62.5"/>
+      <text x="68.6" y="49.4">580</text><text x="125.6" y="49.4">2270</text><text x="182.6" y="49.4">580</text>
+      <text x="125.6" y="60.9">3430</text>
+
+      <path d="M60.5 35h6M60.5 256.2h6M63.3 33.4v16M63.3 53v7.5M63.3 64.5v167M63.3 235.5v7.7M63.3 247.2v10.6"/>
+      <use href="#tick" x="63.3" y="35"/><use href="#tick" x="63.3" y="256.2"/>
+      <text transform="translate(61.7 145.6) rotate(-90)">5530</text>
+
+      <path d="M57 231.5v16M152.2 245.2v10.1M188.2 245.2v10.1M194.2 231.5v16M55.3 233.5h140.7M55.3 245.2h153.7"/>
+      <use href="#tick" x="57" y="233.5"/><use href="#tick" x="194.2" y="233.5"/>
+      <use href="#tick" x="57" y="245.2"/><use href="#tick" x="152.2" y="245.2"/><use href="#tick" x="188.2" y="245.2"/><use href="#tick" x="194.2" y="245.2"/>
+      <text x="125.6" y="231.9">3430</text><text x="104.6" y="243.6">2380</text>
+      <text x="170.2" y="243.6">900</text><text x="204.4" y="243.6">150</text>
+    </g>
+
+    <g class="center">
+      <text x="125.6" y="73">Окно 2270 × 1600</text>
+      <text x="125.6" y="78" class="small">Низ проёма +0,760</text>
+      <text x="125.6" y="83" class="small">Радиатор под окном показан штриховой линией</text>
+      <circle cx="125.6" cy="141" r="3.35" class="detail"/><text x="125.6" y="142.15">1</text>
+      <text x="125.6" y="150">18,97 м²</text><path class="fine" d="M117.8 151.7h15.6"/>
+      <text x="125.6" y="157" class="small">h = 2640</text>
+      <text x="170.2" y="223" class="small">Проём 900 × 2100</text>
+    </g>
+  </g>
+
+  <g id="survey-axonometric">
+    <text x="325" y="64.5" class="title center">3D-вид. Обмер</text>
+    <text x="325" y="70" class="small center">Аксонометрия с условным срезом стен</text>
+    <!-- Same shell in a parallel projection. Model axes in sheet mm per model mm:
+         X (.016, .010), Y (.012, -.013), Z (0, -.021). The near walls are cut at 720. -->
+    <path fill="#f2f2f2" d="M243 209L319 250L394 176L323 133Z"/>
+    <path fill="#f6f6f6" class="face" d="M258 206L312.88 240.3L379.24 168.41L324.36 134.11Z"/>
+    <!-- West wall, then the unfolded north elevation in model coordinates. -->
+    <path fill="#e1e1e1" class="face" d="M258 206V150.56L324.36 78.67V134.11Z"/>
+    <path class="top" d="M258 150.56L324.36 78.67L325.56 77.37L323.96 76.37L256.4 149.56Z"/>
+    <g transform="matrix(.016 .010 0 -.021 324.36 134.11)">
+      <path fill="#ececec" fill-rule="evenodd" stroke="#747474" stroke-width="10" d="M0 0H3430V2640H0Z M580 760H2850V2360H580Z"/>
+      <path fill="#f7f7f7" stroke="#666" stroke-width="13" d="M580 760H2850V2360H580Z"/>
+      <path fill="#d9d9d9" stroke="#777" stroke-width="10" d="M610 790H2820V2330H610Z"/>
+      <path fill="#f0f0f0" stroke="#808080" stroke-width="10" d="M651 833H1238V2285H651Z M1312 833H2779V2285H1312Z"/>
+      <path fill="none" stroke="#b5b5b5" stroke-width="8" d="M681 873H1210M1340 873H2752"/>
+      <path fill="#dadada" stroke="#777" stroke-width="10" d="M1018 94H2415V640H1018Z"/>
+      <use href="#rib" x="1090"/><use href="#rib" x="1180"/><use href="#rib" x="1270"/><use href="#rib" x="1360"/>
+      <use href="#rib" x="1450"/><use href="#rib" x="1540"/><use href="#rib" x="1630"/><use href="#rib" x="1720"/>
+      <use href="#rib" x="1810"/><use href="#rib" x="1900"/><use href="#rib" x="1990"/><use href="#rib" x="2080"/>
+      <use href="#rib" x="2170"/><use href="#rib" x="2260"/><use href="#rib" x="2350"/>
+    </g>
+    <path fill="#d9d9d9" class="face" d="M379.24 112.97L380.84 113.97L382.04 112.67V153L380.84 154.29L379.24 153.29Z"/>
+    <path class="top" d="M324.36 78.67L379.24 112.97L380.84 113.97L382.04 112.67L325.56 77.37Z"/>
+    <path fill="#fff" class="face" d="M333.16 123.65L370.44 146.95L368.28 149.29L331 125.99Z"/>
+    <path class="fine" d="M331 125.99L368.28 149.29L368.28 150.13L331 126.83Z"/>
+    <path fill="#e0e0e0" class="face" d="M256.4 149.56L258 150.56V190.88L256.4 191.18Z"/>
+    <path fill="#e4e4e4" class="face" d="M312.88 225.18L379.24 153.29V168.41L312.88 240.3Z"/>
+    <path class="top" d="M312.88 225.18L379.24 153.29L380.84 154.29L314.48 226.18Z"/>
+    <path fill="#d1d1d1" class="face" d="M314.48 226.18L380.84 154.29V169.41L314.48 241.3Z"/>
+    <path fill="#e7e7e7" class="face" d="M256.4 191.18L296.08 215.98V231.1L256.4 206.3Z M310.48 224.98L314.48 227.48V241.3L310.48 238.8Z"/>
+    <path class="top" d="M256.4 191.18L258 189.88L297.28 214.68L296.08 215.98Z M310.48 224.98L311.68 223.68L314.48 225.43V227.48Z"/>
+    <path class="fine" d="M296.08 231.1L310.48 240.1"/>
+  </g>
+
+  <g id="notes" class="notes">
+    <text x="235" y="252">1. Все размеры указаны справочно и требуют уточнения по месту.</text>
+    <text x="235" y="257.8">2. Обмерные значения помещений могут незначительно отличаться от проектных</text>
+    <text x="239.2" y="262.7">площадей в связи с отклонением реальных размеров от проектных.</text>
+  </g>
+</svg>
