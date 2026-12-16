@@ -1,6 +1,6 @@
 # Base Bureau · П-44 · Однокомнатная квартира · ОВ-01 / Р16
 
-Гостиная-спальня в учебной планировке однокомнатной квартиры серии П-44. Пробный выпуск от 16 декабря 2026 года. Чистовой контур по модели 3430 × 5530 мм, высота 2640 мм. В комплекте 22 чертежа и обложка.
+Гостиная-спальня в учебной планировке однокомнатной квартиры серии П-44. Пробный выпуск от 16 декабря 2026 года. Чистовой контур по модели 3430 × 5530 мм, высота 2640 мм. В комплекте 16 чертежей и обложка.
 
 [Альбом А3](output/pdf/OV-01-R16-A3.pdf) · [Сводная ведомость позиций](Schedule.csv)
 
@@ -13,24 +13,18 @@
 | — | Обложка | [PDF](Drawings/PDF/OV-01-R16-00.pdf) | [JPG](Drawings/JPEG/OV-01-R16-00.jpg) |
 | 1 | Общие данные | [PDF](Drawings/PDF/OV-01-R16-01.pdf) | [JPG](Drawings/JPEG/OV-01-R16-01.jpg) |
 | 2 | Обмерные данные | [PDF](Drawings/PDF/OV-01-R16-02.pdf) | [JPG](Drawings/JPEG/OV-01-R16-02.jpg) |
-| 3 | План проектных изменений | [PDF](Drawings/PDF/OV-01-R16-03.pdf) | [JPG](Drawings/JPEG/OV-01-R16-03.jpg) |
 | 4 | Расстановка мебели. День | [PDF](Drawings/PDF/OV-01-R16-04.pdf) | [JPG](Drawings/JPEG/OV-01-R16-04.jpg) |
 | 4.1 | Аксонометрии планировки | [PDF](Drawings/PDF/OV-01-R16-04.1.pdf) | [JPG](Drawings/JPEG/OV-01-R16-04.1.jpg) |
-| 4.2 | Расстановка мебели. Ночь | [PDF](Drawings/PDF/OV-01-R16-04.2.pdf) | [JPG](Drawings/JPEG/OV-01-R16-04.2.jpg) |
-| 4.3 | Трансформация. Траектории | [PDF](Drawings/PDF/OV-01-R16-04.3.pdf) | [JPG](Drawings/JPEG/OV-01-R16-04.3.jpg) |
 | 5 | План укладки паркета | [PDF](Drawings/PDF/OV-01-R16-05.pdf) | [JPG](Drawings/JPEG/OV-01-R16-05.jpg) |
 | 7 | Отделка стен | [PDF](Drawings/PDF/OV-01-R16-07.pdf) | [JPG](Drawings/JPEG/OV-01-R16-07.jpg) |
 | 8 | Потолок и ниша карниза | [PDF](Drawings/PDF/OV-01-R16-08.pdf) | [JPG](Drawings/JPEG/OV-01-R16-08.jpg) |
-| 9 | Существующий радиатор | [PDF](Drawings/PDF/OV-01-R16-09.pdf) | [JPG](Drawings/JPEG/OV-01-R16-09.jpg) |
 | 10 | Размещение светильников | [PDF](Drawings/PDF/OV-01-R16-10.pdf) | [JPG](Drawings/JPEG/OV-01-R16-10.jpg) |
 | 11 | Группы освещения | [PDF](Drawings/PDF/OV-01-R16-11.pdf) | [JPG](Drawings/JPEG/OV-01-R16-11.jpg) |
 | 12 | Розетки и выключатель | [PDF](Drawings/PDF/OV-01-R16-12.pdf) | [JPG](Drawings/JPEG/OV-01-R16-12.jpg) |
-| 13 | Ключ развёрток и разреза | [PDF](Drawings/PDF/OV-01-R16-13.pdf) | [JPG](Drawings/JPEG/OV-01-R16-13.jpg) |
 | 14 | Развёртки стен А и В | [PDF](Drawings/PDF/OV-01-R16-14.pdf) | [JPG](Drawings/JPEG/OV-01-R16-14.jpg) |
 | 15 | Диванная зона. Разрез 1–1 | [PDF](Drawings/PDF/OV-01-R16-15.pdf) | [JPG](Drawings/JPEG/OV-01-R16-15.jpg) |
 | 16 | Развёртки стен Б и Г | [PDF](Drawings/PDF/OV-01-R16-16.pdf) | [JPG](Drawings/JPEG/OV-01-R16-16.jpg) |
 | 17 | Ведомость отделки | [PDF](Drawings/PDF/OV-01-R16-17.pdf) | [JPG](Drawings/JPEG/OV-01-R16-17.jpg) |
-| 18.1 | Встроенный шкаф. Фасады и наполнение | [PDF](Drawings/PDF/OV-01-R16-18.1.pdf) | [JPG](Drawings/JPEG/OV-01-R16-18.1.jpg) |
 | 18.2 | Д1. Дверной блок и переход пола | [PDF](Drawings/PDF/OV-01-R16-18.2.pdf) | [JPG](Drawings/JPEG/OV-01-R16-18.2.jpg) |
 | 18.3 | М6. ТВ-тумба и сервисный отсек | [PDF](Drawings/PDF/OV-01-R16-18.3.pdf) | [JPG](Drawings/JPEG/OV-01-R16-18.3.jpg) |
 
