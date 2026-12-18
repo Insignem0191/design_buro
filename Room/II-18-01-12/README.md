@@ -16,11 +16,11 @@
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
 | Прихожая, план и существующие точки | `Hall-05/README.md` |
-| Прихожая, теневой плинтус и матовое купе | `Hall-28-Shadow/II18-Hall-28.png` |
-| Теневой шов у пуфа, фрагмент | `Hall-28-Shadow/II18-Hall-28-Corner.png` |
-| Прихожая, сравнение двух плинтусов | `Hall-28-Shadow/II18-Compare.html` |
-| Прихожая и коридор, сцена с текстурами | `Hall-28-Shadow/II18-Hall-28.blend` |
-| Прихожая, источники и проверка модели | `Hall-28-Shadow/README.md` |
+| Прихожая, купе с врезными ручками | `Hall-29-Sliding/II18-Hall-29.png` |
+| Теневой цоколь и примыкание к стене | `Hall-29-Sliding/II18-Hall-29-Base.png` |
+| Купе, сравнение и открывание створок | `Hall-29-Sliding/II18-Compare.html` |
+| Прихожая и коридор, сцена с текстурами | `Hall-29-Sliding/II18-Hall-29.blend` |
+| Прихожая, источники и проверка модели | `Hall-29-Sliding/README.md` |
 | Предыдущий вид на консоль и проход, версия 21 | `Hall-21-Ceiling/II18-Hall-21.png` |
 | Предыдущая галерея прихожей и коридора, версия 17 | `Hall-17-Mirror/Set/index.html` |
 | Отдельные PDF и JPG | `Drawings/` |
