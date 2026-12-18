@@ -16,9 +16,9 @@
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
 | Прихожая, план и существующие точки | `Hall-05/README.md` |
-| Прихожая и коридор, сцена с текстурами | `Hall-16-Burgundy/II18-Hall-16.blend` |
-| Галерея прихожей и коридора | `Hall-16-Burgundy/Set/index.html` |
-| Прихожая, источники и проверка модели | `Hall-16-Burgundy/README.md` |
+| Прихожая и коридор, сцена с текстурами | `Hall-17-Mirror/II18-Hall-17.blend` |
+| Галерея прихожей и коридора | `Hall-17-Mirror/Set/index.html` |
+| Прихожая, источники и проверка модели | `Hall-17-Mirror/README.md` |
 | Отдельные PDF и JPG | `Drawings/` |
 | Гостиная, рабочая сцена | `Blender-18-Materia/Room.blend` |
 | Галерея гостиной | `Renders-18/index.html` |
