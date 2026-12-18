@@ -16,9 +16,10 @@
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
 | Прихожая, план и существующие точки | `Hall-05/README.md` |
-| Прихожая и коридор, сцена с текстурами | `Hall-17-Mirror/II18-Hall-17.blend` |
-| Галерея прихожей и коридора | `Hall-17-Mirror/Set/index.html` |
-| Прихожая, источники и проверка модели | `Hall-17-Mirror/README.md` |
+| Прихожая, общий вид на консоль и проход | `Hall-18-Console/II18-Hall-18.png` |
+| Прихожая и коридор, сцена с текстурами | `Hall-18-Console/II18-Hall-18.blend` |
+| Прихожая, источники и проверка модели | `Hall-18-Console/README.md` |
+| Предыдущая галерея прихожей и коридора, версия 17 | `Hall-17-Mirror/Set/index.html` |
 | Отдельные PDF и JPG | `Drawings/` |
 | Гостиная, рабочая сцена | `Blender-18-Materia/Room.blend` |
 | Галерея гостиной | `Renders-18/index.html` |
