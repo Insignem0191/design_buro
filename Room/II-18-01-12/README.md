@@ -16,11 +16,12 @@
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
 | Прихожая, план и существующие точки | `Hall-05/README.md` |
-| Прихожая, дневной свет у входной двери | `Hall-25-Materials/II18-Hall-25.png` |
-| Велюр бургунди и чёрный дуб, фрагмент | `Hall-25-Materials/II18-Hall-25-Velour.png` |
-| Прихожая, сравнение освещения и фактур | `Hall-25-Materials/II18-Compare.html` |
-| Прихожая и коридор, сцена с текстурами | `Hall-25-Materials/II18-Hall-25.blend` |
-| Прихожая, источники и проверка модели | `Hall-25-Materials/README.md` |
+| Прихожая, дневной свет у входной двери | `Hall-26-Cappuccino/II18-Hall-26.png` |
+| Шкаф-купе целиком, контрольное превью | `Hall-26-Cappuccino/II18-Hall-26-Wardrobe.jpg` |
+| Купе и светлая стена, фрагмент | `Hall-26-Cappuccino/II18-Hall-26-Veneer.png` |
+| Прихожая, сравнение шпона | `Hall-26-Cappuccino/II18-Compare.html` |
+| Прихожая и коридор, сцена с текстурами | `Hall-26-Cappuccino/II18-Hall-26.blend` |
+| Прихожая, источники и проверка модели | `Hall-26-Cappuccino/README.md` |
 | Предыдущий вид на консоль и проход, версия 21 | `Hall-21-Ceiling/II18-Hall-21.png` |
 | Предыдущая галерея прихожей и коридора, версия 17 | `Hall-17-Mirror/Set/index.html` |
 | Отдельные PDF и JPG | `Drawings/` |
