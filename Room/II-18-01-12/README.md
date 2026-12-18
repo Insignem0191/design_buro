@@ -16,9 +16,10 @@
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
 | Прихожая, план и существующие точки | `Hall-05/README.md` |
-| Прихожая, вид на входную дверь | `Hall-23-SoftWood/II18-Hall-23.png` |
-| Прихожая и коридор, сцена с текстурами | `Hall-23-SoftWood/II18-Hall-23.blend` |
-| Прихожая, источники и проверка модели | `Hall-23-SoftWood/README.md` |
+| Прихожая, дневной свет у входной двери | `Hall-24-Daylight/II18-Hall-24.png` |
+| Прихожая, сравнение освещения | `Hall-24-Daylight/II18-Light.html` |
+| Прихожая и коридор, сцена с текстурами | `Hall-24-Daylight/II18-Hall-24.blend` |
+| Прихожая, источники и проверка модели | `Hall-24-Daylight/README.md` |
 | Предыдущий вид на консоль и проход, версия 21 | `Hall-21-Ceiling/II18-Hall-21.png` |
 | Предыдущая галерея прихожей и коридора, версия 17 | `Hall-17-Mirror/Set/index.html` |
 | Отдельные PDF и JPG | `Drawings/` |
