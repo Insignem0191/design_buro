@@ -16,14 +16,15 @@
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
 | Прихожая, план и существующие точки | `Hall-05/README.md` |
-| Прихожая и коридор, 24 дневных ракурса | `Hall-31-Calendar/Set/index.html` |
-| Дневной альбом с закладками | `Hall-31-Calendar/Set/II18-Hall-31.pdf` |
-| Архив PNG, JPG, галереи и альбома | `Hall-31-Calendar/Set/II18-Hall-31.zip` |
-| Стена с календарём и дверь в гостиную, вид 19 | `Hall-31-Calendar/Set/PNG/19.png` |
-| Пенал с холодильником, фасады и торец | `Hall-31-Calendar/Set/PNG/16.png` |
-| Розетка у пенала и решётка цоколя | `Hall-31-Calendar/Set/PNG/15.png` |
-| Прихожая и коридор, сцена с текстурами | `Hall-31-Calendar/II18-Hall-31-Day.blend` |
-| Прихожая, источники и проверка модели | `Hall-31-Calendar/README.md` |
+| Прихожая и коридор, 24 чистовых дневных ракурса | `Hall-32-Final/Set/index.html` |
+| Превью всех 24 ракурсов на одном листе | `Hall-32-Final/Set/Overview.jpg` |
+| Дневной альбом с закладками | `Hall-32-Final/Set/II18-Hall-32.pdf` |
+| Архив PNG, JPG, галереи и альбома | `Hall-32-Final/Set/II18-Hall-32.zip` |
+| Стена с календарём и дверь в гостиную, вид 19 | `Hall-32-Final/Set/PNG/19.png` |
+| Пенал с холодильником, фасады и торец | `Hall-32-Final/Set/PNG/16.png` |
+| Розетка у пенала и решётка цоколя | `Hall-32-Final/Set/PNG/15.png` |
+| Прихожая и коридор, сцена с текстурами | `Hall-32-Final/II18-Hall-32-Day.blend` |
+| Прихожая, источники и проверка модели | `Hall-32-Final/README.md` |
 | Купе, сравнение и открывание створок, версия 29 | `Hall-29-Sliding/II18-Compare.html` |
 | Предыдущий вид на консоль и проход, версия 21 | `Hall-21-Ceiling/II18-Hall-21.png` |
 | Предыдущая галерея прихожей и коридора, версия 17 | `Hall-17-Mirror/Set/index.html` |
