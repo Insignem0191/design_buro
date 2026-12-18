@@ -12,10 +12,10 @@
 
 | Материал | Путь |
 |---|---|
-| Комплект из трёх листов А3 | `Layout-Apartment-10/II18-Layout-A3.pdf` |
+| Комплект из трёх листов А3 | `Hall-03/II18-Layout-A3.pdf` |
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
-| Прихожая, эскиз 02 | `Hall-02/README.md` |
+| Прихожая, редакция 03 | `Hall-03/README.md` |
 | Отдельные PDF и JPG | `Drawings/` |
 | Гостиная, рабочая сцена | `Blender-18-Materia/Room.blend` |
 | Галерея гостиной | `Renders-18/index.html` |
