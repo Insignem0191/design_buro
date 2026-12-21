@@ -15,10 +15,11 @@
 | Комплект из четырёх листов А3 | `Hall-05/II18-Layout-A3.pdf` |
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
-| Спальня, второй эскиз с Gracia и девять дневных видов | `Bedroom-02/Set/index.html` |
-| Спальня, архив PNG, JPG и галереи | `Bedroom-02/Set/II18-Bedroom-02.zip` |
-| Спальня, редактируемая сцена | `Bedroom-02/II18-Bedroom-02.blend` |
-| Спальня, источники и проверка проходов | `Bedroom-02/README.md` |
+| Спальня, третий эскиз с гладким потолком и столиками Biagio | `Bedroom-03/Set/index.html` |
+| Спальня, архив PNG, JPG и галереи | `Bedroom-03/Set/II18-Bedroom-03.zip` |
+| Спальня, редактируемая сцена | `Bedroom-03/II18-Bedroom-03.blend` |
+| Спальня, источники и проверка проходов | `Bedroom-03/README.md` |
+| Спальня, второй эскиз для сравнения | `Bedroom-02/Set/index.html` |
 | Спальня, первый эскиз для сравнения | `Bedroom-01/Set/index.html` |
 | Прихожая, план и существующие точки | `Hall-05/README.md` |
 | Общий архив дневных рендеров, 22 вида гостиной и 24 вида прихожей | `II18-Living-19-Hall-34.zip` |
