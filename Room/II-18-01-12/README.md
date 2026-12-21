@@ -15,10 +15,12 @@
 | Комплект из четырёх листов А3 | `Hall-05/II18-Layout-A3.pdf` |
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
+| Спальня, шестой эскиз с новым текстилем и квадратным плетёным ковром | `Bedroom-06/Set/index.html` |
+| Спальня, архив PNG, JPG и галереи | `Bedroom-06/Set/II18-Bedroom-06.zip` |
+| Спальня, редактируемая сцена | `Bedroom-06/II18-Bedroom-06.blend` |
+| Спальня, источники и проверка проходов | `Bedroom-06/README.md` |
+| Спальня, сравнение текстиля в версиях 05 и 06 | `Bedroom-06/review/Compare.html` |
 | Спальня, пятый эскиз с бежевым велюром и обоями под лён | `Bedroom-05/Set/index.html` |
-| Спальня, архив PNG, JPG и галереи | `Bedroom-05/Set/II18-Bedroom-05.zip` |
-| Спальня, редактируемая сцена | `Bedroom-05/II18-Bedroom-05.blend` |
-| Спальня, источники и проверка проходов | `Bedroom-05/README.md` |
 | Спальня, сравнение версий 04 и 05 в одинаковых ракурсах | `Bedroom-05/review/Compare.html` |
 | Спальня, четвёртый эскиз со светлой постелью | `Bedroom-04/Set/index.html` |
 | Спальня, сравнение постели в версиях 03 и 04 | `Bedroom-04/review/Compare.html` |
