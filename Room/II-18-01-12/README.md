@@ -17,7 +17,11 @@
 | Комплект из четырёх листов А3 | `Hall-05/II18-Layout-A3.pdf` |
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
-| Спальня, четыре стены для согласования | `Bedroom-14/Walls/index.html` |
+| Спальня, четыре стены для согласования | `Bedroom-15/Walls/index.html` |
+| Спальня, эскиз 15 с чёрной люстрой с волнистыми плафонами | `Bedroom-15/II18-Bedroom-15.blend` |
+| Спальня, эскиз 15, размеры люстры и проверка модели | `Bedroom-15/README.md` |
+| Спальня, сравнение чёрной люстры и Mardegan в четырёх ракурсах | `Bedroom-15/review/Compare.html` |
+| Спальня, четыре вида с люстрой Mardegan | `Bedroom-14/Walls/index.html` |
 | Спальня, эскиз 14 с уменьшенной овальной люстрой по мотивам Diego Mardegan | `Bedroom-14/II18-Bedroom-14.blend` |
 | Спальня, эскиз 14, исходные и принятые размеры люстры | `Bedroom-14/README.md` |
 | Спальня, сравнение Mardegan и Firefly в четырёх ракурсах | `Bedroom-14/review/Compare.html` |
