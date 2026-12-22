@@ -17,7 +17,14 @@
 | Комплект из четырёх листов А3 | `Hall-05/II18-Layout-A3.pdf` |
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
-| Спальня, четыре стены для согласования | `Bedroom-18/Walls/index.html` |
+| Спальня, 20 чистовых дневных ракурсов | `Bedroom-19/Set/index.html` |
+| Превью 20 ракурсов спальни с номерами | `Bedroom-19/Set/Overview.jpg` |
+| Спальня, дневной альбом с закладками | `Bedroom-19/Set/II18-Bedroom-19.pdf` |
+| Архив спальни с PNG, JPG, галереей и альбомом | `Bedroom-19/Set/II18-Bedroom-19.zip` |
+| Спальня, сцена с 20 камерами и текстурами | `Bedroom-19/II18-Bedroom-19-Day.blend` |
+| Спальня, сравнение света и фактуры льна | `Bedroom-19/review/Compare.html` |
+| Спальня, параметры и проверка серии 19 | `Bedroom-19/README.md` |
+| Спальня, четыре стены до правки света и льна | `Bedroom-18/Walls/index.html` |
 | Спальня, эскиз 18 с приглушённой фактурой портьер | `Bedroom-18/II18-Bedroom-18.blend` |
 | Спальня, эскиз 18, параметры портьер и проверка модели | `Bedroom-18/README.md` |
 | Спальня, сравнение двух вариантов фактуры портьер | `Bedroom-18/review/Compare.html` |
