@@ -19,6 +19,14 @@
 | Комплект из четырёх листов А3 | `Hall-05/II18-Layout-A3.pdf` |
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
+| Ванная, эскиз 11 с полкой и постером над бачком | `Bathroom-11/Walls/index.html` |
+| Ванная, сравнение эскизов 10 и 11 на четырёх видах | `Bathroom-11/Walls/Compare.html` |
+| Ванная, превью эскиза 11 | `Bathroom-11/Walls/Overview.jpg` |
+| Ванная, хромированная полка и постер | `Bathroom-11/review/niche.png` |
+| Ванная, фактура фотобумаги и металла | `Bathroom-11/review/print.png` |
+| Ванная, детали эскиза 11 | `Bathroom-11/review/points.html` |
+| Ванная, размеры и ограничения эскиза 11 | `Bathroom-11/Details.html` |
+| Ванная, визуальная модель эскиза 11 | `Bathroom-11/II18-Bathroom-11.blend` |
 | Ванная, эскиз 10 с тёплой подсветкой и более ровным микроцементом | `Bathroom-10/Walls/index.html` |
 | Ванная, сравнение эскизов 09 и 10 на четырёх видах | `Bathroom-10/Walls/Compare.html` |
 | Ванная, превью эскиза 10 | `Bathroom-10/Walls/Overview.jpg` |
