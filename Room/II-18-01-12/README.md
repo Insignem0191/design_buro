@@ -19,6 +19,11 @@
 | Комплект из четырёх листов А3 | `Hall-05/II18-Layout-A3.pdf` |
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
+| Ванная, эскиз 02 с микроцементом, четыре дневных вида | `Bathroom-02/Walls/index.html` |
+| Ванная, превью эскиза 02 | `Bathroom-02/Walls/Overview.jpg` |
+| Ванная, сверка деталей модели по фотографиям | `Bathroom-02/review/points.html` |
+| Ванная, сцена с лайтбоксом и тканевой шторой | `Bathroom-02/II18-Bathroom-02.blend` |
+| Ванная, пояснения и проверка эскиза 02 | `Bathroom-02/README.md` |
 | Ванная, эскиз 01, четыре дневных вида | `Bathroom-01/Walls/index.html` |
 | Ванная, превью с номерами видов | `Bathroom-01/Walls/Overview.jpg` |
 | Ванная, сцена с четырьмя камерами | `Bathroom-01/II18-Bathroom-01.blend` |
