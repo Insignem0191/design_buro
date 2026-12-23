@@ -21,6 +21,7 @@
 | План гостиной по визуализациям | `Layout-14/README.md` |
 | Ванная, 20 чистовых ракурсов серии 11 | `Bathroom-11/Set/index.html` |
 | Ванная, дополнительный вариант 01а со шторой | `Bathroom-11/Set/PNG/01a.png` |
+| Ванная, вариант 01б со шторой только в отражении | `Bathroom-11/Set/PNG/01b.png` |
 | Превью 20 ракурсов ванной с номерами | `Bathroom-11/Set/Overview.jpg` |
 | Ванная, альбом с закладками | `Bathroom-11/Set/II18-Bathroom-11.pdf` |
 | Архив ванной с PNG, JPG, галереей и альбомом | `Bathroom-11/Set/II18-Bathroom-11.zip` |
