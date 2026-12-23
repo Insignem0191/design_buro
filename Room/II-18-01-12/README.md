@@ -19,6 +19,18 @@
 | Комплект из четырёх листов А3 | `Hall-05/II18-Layout-A3.pdf` |
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
+| Ванная, эскиз 09 с узкой ванной и световым потолком, четыре вида | `Bathroom-09/Walls/index.html` |
+| Ванная, превью эскиза 09 | `Bathroom-09/Walls/Overview.jpg` |
+| Ванная, ручной душ и изгиб шланга | `Bathroom-09/review/hose.png` |
+| Ванная, обновлённый план | `Bathroom-09/Walls/Plan.png` |
+| Ванная, потолок и две пары светильников в проходе | `Bathroom-09/Walls/Ceiling.png` |
+| Ванная, место у унитаза до и после сдвига | `Bathroom-09/Walls/Seat.png` |
+| Ванная, колонна для техники и открывание фасада | `Bathroom-09/Walls/Cabinet.png` |
+| Ванная, точки проверки электрики до заказа | `Bathroom-09/Walls/Power.png` |
+| Ванная, сантехника, открытый шкаф и ревизии | `Bathroom-09/review/points.html` |
+| Ванная, визуальная модель эскиза 09 | `Bathroom-09/II18-Bathroom-09.blend` |
+| Ванная, техника, размеры и ограничения эскиза 09 | `Bathroom-09/Details.html` |
+| Ванная, исходные данные и протоколы проверки | `Bathroom-09/README.md` |
 | Ванная, эскиз 07 с подсветкой под полкой во всю стену, четыре вида | `Bathroom-07/Walls/index.html` |
 | Ванная, превью эскиза 07 | `Bathroom-07/Walls/Overview.jpg` |
 | Ванная, план с новым напольным унитазом | `Bathroom-07/Walls/Plan.png` |
