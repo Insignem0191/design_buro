@@ -19,6 +19,12 @@
 | Комплект из четырёх листов А3 | `Hall-05/II18-Layout-A3.pdf` |
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
+| Ванная, 20 чистовых ракурсов серии 11 | `Bathroom-11/Set/index.html` |
+| Превью 20 ракурсов ванной с номерами | `Bathroom-11/Set/Overview.jpg` |
+| Ванная, альбом с закладками | `Bathroom-11/Set/II18-Bathroom-11.pdf` |
+| Архив ванной с PNG, JPG, галереей и альбомом | `Bathroom-11/Set/II18-Bathroom-11.zip` |
+| Ванная, сцена с 20 камерами и упакованной фотографией | `Bathroom-11/II18-Bathroom-11-Set.blend` |
+| Ванная, параметры серии и проверка модели | `Bathroom-11/README.md` |
 | Ванная, эскиз 11 с полкой и постером над бачком | `Bathroom-11/Walls/index.html` |
 | Ванная, сравнение эскизов 10 и 11 на четырёх видах | `Bathroom-11/Walls/Compare.html` |
 | Ванная, превью эскиза 11 | `Bathroom-11/Walls/Overview.jpg` |
