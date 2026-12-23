@@ -19,6 +19,12 @@
 | Комплект из четырёх листов А3 | `Hall-05/II18-Layout-A3.pdf` |
 | План всей квартиры | `Layout-Apartment-10/README.md` |
 | План гостиной по визуализациям | `Layout-14/README.md` |
+| Ванная, эскиз 10 с тёплой подсветкой и более ровным микроцементом | `Bathroom-10/Walls/index.html` |
+| Ванная, сравнение эскизов 09 и 10 на четырёх видах | `Bathroom-10/Walls/Compare.html` |
+| Ванная, превью эскиза 10 | `Bathroom-10/Walls/Overview.jpg` |
+| Ванная, детали эскиза 10 | `Bathroom-10/review/points.html` |
+| Ванная, размеры и ограничения эскиза 10 | `Bathroom-10/Details.html` |
+| Ванная, визуальная модель эскиза 10 | `Bathroom-10/II18-Bathroom-10.blend` |
 | Ванная, эскиз 09 с узкой ванной и световым потолком, четыре вида | `Bathroom-09/Walls/index.html` |
 | Ванная, превью эскиза 09 | `Bathroom-09/Walls/Overview.jpg` |
 | Ванная, ручной душ и изгиб шланга | `Bathroom-09/review/hose.png` |
